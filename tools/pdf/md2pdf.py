@@ -53,11 +53,13 @@ from reportlab.platypus import (
     Frame,
     HRFlowable,
     Image as RLImage,
+    PageBreak,
     PageTemplate,
     Paragraph,
     Table,
     TableStyle,
 )
+from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.platypus.xpreformatted import XPreformatted
 
 try:  # Pillow нужен для JPEG/PNG
@@ -334,6 +336,29 @@ def build_styles(fonts: dict) -> StyleSheet1:
             textColor=GRAY,
             spaceBefore=2,
             spaceAfter=10,
+        )
+    )
+    ss.add(
+        ParagraphStyle(
+            name="TOC1",
+            fontName=bold,
+            fontSize=10.5,
+            leading=15,
+            textColor=ACCENT,
+            leftIndent=0,
+            firstLineIndent=0,
+            spaceBefore=3,
+        )
+    )
+    ss.add(
+        ParagraphStyle(
+            name="TOC2",
+            fontName=sans,
+            fontSize=9.2,
+            leading=13,
+            textColor=colors.HexColor("#39434e"),
+            leftIndent=18,
+            firstLineIndent=0,
         )
     )
     ss.add(
@@ -1000,6 +1025,23 @@ def _blocks(lines, start, end, base_dir, ss: StyleSheet1, avail_width: float):
             i += 1
             continue
 
+        if re.fullmatch(r"<!--\s*PDF_TITLE:.*?-->", stripped):
+            i += 1
+            continue
+
+        if stripped == "<!-- PAGEBREAK -->":
+            flowables.append(PageBreak())
+            i += 1
+            continue
+
+        if stripped == "<!-- TOC -->":
+            toc = TableOfContents()
+            toc.levelStyles = [ss["TOC1"], ss["TOC2"]]
+            toc.dotsMinLevel = 0
+            flowables.append(toc)
+            i += 1
+            continue
+
         # --- fenced-блок кода
         if FENCE_RE.match(line):
             body = []
@@ -1152,6 +1194,10 @@ class DocTemplate(BaseDocTemplate):
         )
         self.addPageTemplates(PageTemplate(id="page", frames=[frame], onPage=self._decorate))
 
+    def beforeDocument(self):
+        # multiBuild repeats the story; keep TOC bookmark keys stable per pass.
+        self._bookmarks = count(1)
+
     def _decorate(self, canv, doc):
         canv.saveState()
         width, height = A4
@@ -1180,9 +1226,10 @@ class DocTemplate(BaseDocTemplate):
         level = min(int(match.group(1)) - 1, 4)
         key = f"h{next(self._bookmarks)}"
         self.canv.bookmarkPage(key)
-        self.canv.addOutlineEntry(
-            flowable.getPlainText()[:120], key, level=level, closed=level > 0
-        )
+        plain = flowable.getPlainText()[:120]
+        self.canv.addOutlineEntry(plain, key, level=level, closed=level > 0)
+        if level <= 1:
+            self.notify("TOCEntry", (level, plain, self.page, key))
 
 
 def convert(md_path: str, pdf_path: str, fonts: dict, ss: StyleSheet1) -> int:
@@ -1190,9 +1237,14 @@ def convert(md_path: str, pdf_path: str, fonts: dict, ss: StyleSheet1) -> int:
     with open(md_path, encoding="utf-8") as handle:
         text = handle.read()
 
+    title_match = re.search(r"^<!--\s*PDF_TITLE:\s*(.*?)\s*-->$", text, re.M)
     match = re.search(r"^#\s+(.+)$", text, re.M)
-    title = match.group(1).strip() if match else os.path.splitext(os.path.basename(md_path))[0]
-    title = re.sub(r"[*_`]", "", title)
+    title = (
+        title_match.group(1).strip()
+        if title_match
+        else (match.group(1).strip() if match else os.path.splitext(os.path.basename(md_path))[0])
+    )
+    title = re.sub(r"[*`]", "", title)
 
     doc = DocTemplate(
         pdf_path,
@@ -1214,7 +1266,10 @@ def convert(md_path: str, pdf_path: str, fonts: dict, ss: StyleSheet1) -> int:
     flowables = parse_markdown(
         text, os.path.dirname(os.path.abspath(md_path)), ss, doc.width
     )
-    doc.build(flowables)
+    if any(isinstance(flowable, TableOfContents) for flowable in flowables):
+        doc.multiBuild(flowables)
+    else:
+        doc.build(flowables)
     return doc.page
 
 
