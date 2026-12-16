@@ -15,7 +15,8 @@ import pytest
 
 pytest.importorskip("reportlab")
 
-from reportlab.platypus import Paragraph  # noqa: E402
+from reportlab.platypus import PageBreak, Paragraph  # noqa: E402
+from reportlab.platypus.tableofcontents import TableOfContents  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -73,6 +74,30 @@ def test_every_document_has_a_pdf(path):
 def test_pdf_target_is_the_pdf_directory():
     target = md2pdf.pdf_target(str(ROOT / "docs" / "COST_ESTIMATE.md"), None)
     assert Path(target) == ROOT / "docs" / "pdf" / "COST_ESTIMATE.pdf"
+
+
+def test_book_pagebreak_and_toc_markers(styles):
+    flows = md2pdf.parse_markdown(
+        "<!-- PAGEBREAK -->\n<!-- TOC -->", str(ROOT / "docs"), styles, PAGE_WIDTH
+    )
+    assert len(flows) == 2
+    assert isinstance(flows[0], PageBreak)
+    assert isinstance(flows[1], TableOfContents)
+
+
+def test_book_toc_multi_build(tmp_path, fonts, styles):
+    source = tmp_path / "book.md"
+    output = tmp_path / "book.pdf"
+    source.write_text(
+        "<!-- PDF_TITLE: Test book -->\n\n"
+        "# Title page\n\n<!-- PAGEBREAK -->\n\n"
+        "<!-- TOC -->\n\n<!-- PAGEBREAK -->\n\n"
+        "## Chapter one\n\nBody text.\n",
+        encoding="utf-8",
+    )
+    pages = md2pdf.convert(str(source), str(output), fonts, styles)
+    assert pages == 3
+    assert output.read_bytes().startswith(b"%PDF-")
 
 
 # --------------------------------------------------------------------------- #
