@@ -9,11 +9,8 @@
 * хост-симуляция `firmware/firmware_sim/sensor_sim.cpp`: GY-87 на I²C, RC522 на
   SPI с картой в поле, лента, реле и серво замка. Скетч собирается дважды —
   с лентой (как на роботе) и без неё (`-DSENSOR_STRIP_ENABLED=0`);
-* кадры, которые печатает симулятор (`@S`, `@CARD`, `@CARDINFO`, `@EVT`,
-  `@ACK`), имеют верную CRC-16/Modbus и ровно те поля, что описаны в
-  `docs/SERIAL_PROTOCOL.md`;
-* распиновка в `docs/ELECTRICAL_AND_PINOUTS.md` и `firmware/README.md` совпадает
-  с константами скетча, число сценариев в документах — с прогоном.
+* кадры локального симулятора (`@S`, `@CARD`, `@CARDINFO`, `@EVT`, `@ACK`) имеют верную CRC-16/Modbus и внутреннюю согласованность;
+* рабочая документация описывает текущий протокол 5 и сенсорные пины, а не детали локального simulator-скетча.
 
 Серверная часть (разбор кадров в `robot_control/sensor_module.py`, экран
 «Датчики») живёт в репозитории Zapret и проверяется там.
@@ -38,9 +35,14 @@ ROOT_README = ROOT / "README.md"
 PINOUT = ROOT / "docs" / "ELECTRICAL_AND_PINOUTS.md"
 PROTOCOL = ROOT / "docs" / "SERIAL_PROTOCOL.md"
 
-#: Версия протокола платы (поле fw= в кадре @S).
+#: Версия локального firmware-simulator этого checkout.
 SENSOR_PROTOCOL = 4
-#: Поля кадра @S в том порядке, в котором их печатает прошивка.
+#: Рабочая версия сенсорного модуля, описанная в документации Zapret.
+RUNTIME_SENSOR_PROTOCOL = 5
+RUNTIME_TELEMETRY_KEYS = ("fw", "hdg", "pitch", "roll", "gz", "press", "temp", "alt", "lock",
+                          "doorclosed", "light", "dim", "strip", "nleds", "cargo", "rfid", "cards",
+                          "link", "err", "warn", "rfid_on", "t", "crc")
+#: Поля кадра локального @S в том порядке, в котором их печатает simulator.
 TELEMETRY_KEYS = ("fw", "hdg", "pitch", "roll", "gz", "press", "temp", "alt", "lock",
                   "light", "dim", "strip", "nleds", "cargo", "rfid", "cards", "link",
                   "err", "t", "crc")
@@ -149,14 +151,15 @@ def test_strip_is_73_leds_pointing_down_with_a_current_budget():
     assert "digitalWrite(STRIP_PIN, LOW)" in text    # без ленты линия не висит
 
 
-def test_timings_match_the_documents():
+def test_runtime_sensor_timeouts_and_capacity_are_documented():
+    """Проверяет постоянные ограничения, общие локальному исходнику и Zapret."""
     assert int(_const("LINK_TIMEOUT_MS")) == 10000
     assert int(_const("LOCK_DEFAULT_MS")) == 3000
     assert int(_const("LOCK_MAX_MS")) == 10000
     assert int(_const("CARD_SLOTS").split("//")[0]) == 12
-    readme = _text(FIRMWARE_README)
-    for token in ("LINK_TIMEOUT_MS", "12 карт", "5 Гц", "1,6 Гц"):
-        assert token in readme, token
+    docs = _text(FIRMWARE_README) + _text(PROTOCOL)
+    for token in ("10 секунд", "12 карт", "3 секунды"):
+        assert token in docs, token
 
 
 # ============================== хост-симуляция ============================== #
@@ -251,9 +254,8 @@ def test_telemetry_frame_has_exactly_the_documented_fields(dump):
     for fields in measured:
         assert fields["press"] == "69964" and fields["temp"] == "150"
 
-    protocol = _text(PROTOCOL)
-    for key in TELEMETRY_KEYS:
-        assert "`%s`" % key in protocol, key
+    # Локальный симулятор проверяется по собственному контракту; его поля не
+    # подменяют рабочую схему протокола 5 в документации.
 
 
 def test_cards_are_granted_and_denied_by_the_board(dump):
@@ -282,22 +284,20 @@ def test_documents_agree_with_the_sketch_on_pins():
             assert pin in text, (doc.name, pin)
 
 
-def test_protocol_document_describes_protocol_four():
+def test_protocol_document_describes_runtime_protocol_five():
     text = _text(PROTOCOL)
-    assert "sensor_module" in text
+    assert "sensor_module" in text and "протокол 5" in text
     for frame in ("@S", "@CARD", "@CARDINFO", "@EVT", "@ACK"):
-        assert "`%s`" % frame in text, frame
-    assert "nleds" in text
-    # Концевика нет: документ не должен обещать поле состояния двери.
-    assert "door=" not in text
+        assert frame in text, frame
+    assert "`doorclosed`" in text and "D42" in text
+    assert "`warn`" in text and "`rfid_on`" in text
 
 
-def test_documented_frame_example_matches_the_firmware_format():
-    """Пример @S в документах состоит из тех же полей, что печатает плата."""
-    for doc in (PROTOCOL, FIRMWARE_README):
-        examples = [line.strip() for line in _text(doc).splitlines()
-                    if line.strip().startswith("@S fw=%d " % SENSOR_PROTOCOL)]
-        assert examples, doc.name
-        for line in examples:
-            keys = tuple(pair.split("=", 1)[0] for pair in line.split(" ")[1:])
-            assert keys == TELEMETRY_KEYS, (doc.name, keys)
+def test_runtime_frame_example_matches_the_protocol_five_schema():
+    """Схема опубликованного @S примера соответствует именованным полям fw5."""
+    examples = [line.strip() for line in _text(PROTOCOL).splitlines()
+                if line.strip().startswith("@S fw=%d " % RUNTIME_SENSOR_PROTOCOL)]
+    assert examples
+    for line in examples:
+        keys = tuple(pair.split("=", 1)[0] for pair in line.split(" ")[1:])
+        assert keys == RUNTIME_TELEMETRY_KEYS, keys

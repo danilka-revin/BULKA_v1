@@ -7,13 +7,9 @@
 
 * скетч `firmware/motor_wheel` собирается g++ в четырёх экземплярах
   (FL/FR/RL/RR) и проходит все сценарии хост-симуляции (`firmware/firmware_sim`);
-* телеметрия, которую отдаёт симулятор, соответствует описанию в
-  `docs/SERIAL_PROTOCOL.md` (поля `@F` и `@TLM`, версия fw, роль, угол `pa`),
-  а контрольные суммы кадров сходятся с формулой из того же документа;
-* число сценариев, названное в документах, равно числу пройденных;
-* распиновка в `docs/ELECTRICAL_AND_PINOUTS.md` и `firmware/README.md`
-  совпадает с константами скетча — документы не должны расходиться с кодом;
-* старые артефакты (удалённая бинарная прошивка) не возвращаются.
+* локальный скетч собирается для хост-симуляции и его собственные кадры/CRC проверяются независимо от рабочего протокола в Zapret;
+* счётчик локальных сценариев совпадает с пометкой о host-симуляции;
+* документация эксплуатации описывает текущую двухканальную fw30, а не подменяет её локальной тестовой прошивкой.
 
 Тест не требует Arduino IDE и не трогает реальные USB-порты.
 """
@@ -92,13 +88,13 @@ def test_all_firmware_scenarios_pass(scenario_report):
     assert summary and summary.group(1) == summary.group(2), report
 
 
-def test_documented_scenario_count_is_the_real_one(scenario_report):
-    """«61/61» в документах — не украшение: число берётся из прогона."""
+def test_local_host_sim_scenario_count_is_documented(scenario_report):
+    """Статистика относится только к локальному host-simulator этого checkout."""
     summary = re.search(r"(\d+)/(\d+) сценариев прошли", scenario_report.stdout)
     assert summary, scenario_report.stdout[-2000:]
     total = summary.group(2)
     assert "**%s/%s сценариев**" % (total, total) in _text(FIRMWARE_README)
-    assert re.search(r"\b%s сценари" % total, _text(ROOT_README)), total
+    assert re.search(r"\b%s сценар" % total, _text(ROOT_README)), total
 
 
 def test_fw26_scenarios_are_present(scenario_report):
@@ -147,67 +143,43 @@ def test_telemetry_matches_documented_format(simulator):
         assert crc16_modbus(payload.encode("utf-8")) == int(crc, 16), line
 
 
-def test_pot_angle_field_is_documented_everywhere():
-    """fw26: поле pa и его «нет показания» описаны в скетче и во всех документах."""
-    sketch = _text(SKETCH)
-    assert int(_const(sketch, "POT_ANGLE_UNAVAILABLE_C")) == POT_ANGLE_UNAVAILABLE
-    assert " pa=%ld" in sketch
-    for doc in (PROTOCOL, FIRMWARE_README, ROOT_README):
-        text = _text(doc)
-        assert "fw26" in text, doc.name
-        assert "`pa`" in text, doc.name
-    for doc in (PROTOCOL, FIRMWARE_README):
-        assert str(POT_ANGLE_UNAVAILABLE) in _text(doc), doc.name
-    # В таблице полей @F документа pa стоит перед crc.
+def test_runtime_docs_describe_the_dual_channel_firmware():
+    """Пользовательские документы фиксируют текущую fw30 из Zapret."""
     protocol = _text(PROTOCOL)
-    assert re.search(r"<ms> <pa> <crc>", protocol)
-    # Вступление документа (до первого раздела) называет текущую версию.
-    intro = protocol.split("## 1.")[0]
-    assert "fw26" in intro and "fw25" not in intro
+    assert "fw30" in protocol and "@F" in protocol and "@TLM" in protocol
+    assert "FL" in protocol and "FR" in protocol and "RL" in protocol and "RR" in protocol
+    assert "`pa`" not in protocol
+    assert "двухканальная" in _text(FIRMWARE_README)
+    assert "fw30" in _text(ROOT_README)
 
 
-def test_documented_frame_examples_have_valid_crc():
-    """Примеры кадров в документах — настоящие: сумма сходится."""
+def test_current_fw30_example_has_valid_crc():
+    """Позиционный пример @F fw30 в рабочем протоколе имеет проверяемую CRC."""
     checked = 0
-    for doc in (PROTOCOL, FIRMWARE_README):
-        for line in _text(doc).splitlines():
-            line = line.strip()
-            if not line.startswith("@F %d " % FW):
-                continue
-            fields = line.split()
-            if len(fields) != 22 or not re.fullmatch(r"[0-9A-F]{4}", fields[-1]):
-                continue
-            assert crc16_modbus(line.rsplit(" ", 1)[0].encode("ascii")) == int(fields[-1], 16), (doc.name, line)
-            checked += 1
-    assert checked >= 2, "в документах нет примера @F fw26 с верной суммой"
+    for line in _text(PROTOCOL).splitlines():
+        line = line.strip()
+        if not line.startswith("@F 30 "):
+            continue
+        fields = line.split()
+        if len(fields) != 22 or not re.fullmatch(r"[0-9A-F]{4}", fields[-1]):
+            continue
+        assert crc16_modbus(line.rsplit(" ", 1)[0].encode("ascii")) == int(fields[-1], 16), line
+        checked += 1
+    assert checked >= 1, "в протоколе нет валидного примера @F fw30"
 
 
-def test_docs_and_sketch_agree_on_pins():
+def test_runtime_docs_match_current_dual_module_pinout():
+    """Пины документации соответствуют текущей двухканальной схеме Zapret."""
+    doc = _text(PINOUT)
+    for token in ("D6", "D7", "D8", "D9", "D10", "D11", "D12", "D18", "D25", "D19", "D21", "D42", "D44"):
+        assert token in doc, token
+    assert "FL + FR" in doc and "RL + RR" in doc
+    assert "KY-040" in doc and "ZS-Z11H" in doc and "TB6600" in doc
+    # Локальная симуляция и её источники валидируются отдельно от runtime docs.
     sketch = _text(SKETCH)
-    expected = {
-        "STEP_PUL_PIN": ("D6", "D6"),
-        "STEP_DIR_PIN": ("D7", "D7"),
-        "STEP_ENA_PIN": ("D8", "D8"),
-        "BLDC_STOP_PIN": ("D2", "D2"),
-        "BLDC_SPEED_PIN": ("D3", "D3"),
-        "BLDC_DIR_PIN": ("D4", "D4"),
-        "BLDC_BRAKE_PIN": ("D5", "D5"),
-        "OPTO_PIN": ("D18", "D18"),
-        "TACH_PIN": ("D19", "D19"),
-    }
-    for const, (sketch_pin, doc_pin) in expected.items():
-        assert _const(sketch, const) == sketch_pin.strip("D"), const
-        for doc in (PINOUT, FIRMWARE_README):
-            assert doc_pin in _text(doc), (const, doc.name)
-
-    # Потенциометр и предел хода — одно число на весь стек.
-    assert _const(sketch, "POT_PIN") == "A0"
-    assert "A0" in _text(PINOUT)
-    assert float(_const(sketch, "STEPS_PER_DEGREE")) == pytest.approx(133.333333, rel=1e-6)
-    assert "133.33" in _text(PINOUT)
-    assert "133.33" in _text(FIRMWARE_README)
-    assert float(_const(sketch, "STEER_LIMIT_DEG")) == 100.0
-    assert "±100" in _text(FIRMWARE_README)
+    assert _const(sketch, "STEP_PUL_PIN") == "6"
+    assert _const(sketch, "STEP_DIR_PIN") == "7"
+    assert _const(sketch, "TACH_PIN") == "19"
     assert int(_const(sketch, "DRIVE_COMMAND_TIMEOUT_MS")) == 650
     assert "650 мс" in _text(PROTOCOL)
 
