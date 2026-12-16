@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+<title id="title">Схема крабового хода 4WIS/4WID с уравнениями</title>
+<desc id="desc">Квадратная функциональная схема движения платформы боком без поворота корпуса. Все четыре колеса параллельны общему вектору скорости. Для режима краба omega равно нулю, скорость каждого колеса равна вектору поступательного движения, угол руления задан atan2(v_y,v_x).</desc>
+<defs>
+ <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#4058d6"/></marker>
+ <marker id="arrowDark" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55534e"/></marker>
+ <style>
+  text{font-family:DocSvgSans,sans-serif;fill:#202633}
+  .bg{fill:#f7f6f2}.card{fill:#fff;stroke:#d3d0c8;stroke-width:2}.chassis{fill:#e9e7e1;stroke:#77756f;stroke-width:3}.wheel{fill:#fff;stroke:#55534e;stroke-width:3}.blue{fill:#4058d6}.blueSoft{fill:#e9ecfb}.orange{fill:#d95f3e}.orangeSoft{fill:#fff0e9}.muted{fill:#687180}.white{fill:#fff}
+  .h1{font-size:34px;font-weight:bold;letter-spacing:.3px}.subtitle{font-size:17px}.head{font-size:20px;font-weight:bold}.body{font-size:17px}.small{font-size:14px}.tiny{font-size:12px}.formula{font-size:22px;font-weight:bold}.formulaSmall{font-size:18px;font-weight:bold}
+  .arrowB{stroke:#4058d6;stroke-width:4;fill:none;marker-end:url(#arrowBlue)}.arrowD{stroke:#55534e;stroke-width:2.5;fill:none;marker-end:url(#arrowDark)}.guide{stroke:#c9c6bf;stroke-width:2;stroke-dasharray:7 7;fill:none}.axis{stroke:#8a877f;stroke-width:2.4;fill:none;marker-end:url(#arrowDark)}.rule{stroke:#e0ded8;stroke-width:1.5}
+ </style>
+</defs>
+<rect class="bg" width="1000" height="1000"/>
+<rect x="0" y="0" width="12" height="1000" class="blue"/>
+
+<!-- Header -->
+<text x="52" y="61" class="h1">КРАБОВЫЙ ХОД</text>
+<text x="54" y="91" class="subtitle muted">4WIS / 4WID · поступательное движение без поворота корпуса</text>
+<rect x="807" y="35" width="139" height="42" rx="21" class="blueSoft"/>
+<text x="876" y="62" text-anchor="middle" class="small blue" font-weight="bold">ВИД СВЕРХУ</text>
+
+<!-- Motion sketch -->
+<rect x="44" y="120" width="912" height="500" rx="16" class="card"/>
+<text x="72" y="158" class="head">Все колёса ориентированы параллельно вектору скорости</text>
+<text x="72" y="184" class="small muted">Показан пример движения вперёд-влево; направление можно задать произвольно.</text>
+
+<!-- Body axes: body x forward, y left -->
+<path class="axis" d="M130 305V235"/>
+<path class="axis" d="M130 305H68"/>
+<text x="143" y="239" class="small" font-weight="bold">+x · вперёд</text>
+<text x="70" y="329" class="small" font-weight="bold">+y · влево</text>
+
+<!-- Chassis and four parallel steered wheels -->
+<rect x="287" y="245" width="426" height="286" rx="30" class="chassis"/>
+<text x="500" y="385" text-anchor="middle" class="head">BULKA_v1</text>
+<text x="500" y="411" text-anchor="middle" class="small muted">корпус не разворачивается</text>
+<circle cx="500" cy="347" r="6" fill="#55534e"/>
+
+<!-- FL -->
+<text x="253" y="254" text-anchor="middle" class="small" font-weight="bold">FL</text>
+<rect x="218" y="266" width="88" height="38" rx="12" class="wheel" transform="rotate(60 262 285)"/>
+<path class="arrowB" d="M276 296L246 244"/>
+<!-- FR -->
+<text x="747" y="254" text-anchor="middle" class="small" font-weight="bold">FR</text>
+<rect x="694" y="266" width="88" height="38" rx="12" class="wheel" transform="rotate(60 738 285)"/>
+<path class="arrowB" d="M752 296L722 244"/>
+<!-- RL -->
+<text x="253" y="508" text-anchor="middle" class="small" font-weight="bold">RL</text>
+<rect x="218" y="474" width="88" height="38" rx="12" class="wheel" transform="rotate(60 262 493)"/>
+<path class="arrowB" d="M276 504L246 452"/>
+<!-- RR -->
+<text x="747" y="508" text-anchor="middle" class="small" font-weight="bold">RR</text>
+<rect x="694" y="474" width="88" height="38" rx="12" class="wheel" transform="rotate(60 738 493)"/>
+<path class="arrowB" d="M752 504L722 452"/>
+
+<!-- Body velocity and angle -->
+<path class="guide" d="M500 347L500 268"/>
+<path class="arrowB" d="M500 347L452 264"/>
+<text x="430" y="251" class="body blue" font-weight="bold">v = (vₓ, vᵧ)</text>
+<path d="M500 290 A57 57 0 0 0 472 298" stroke="#d95f3e" stroke-width="3" fill="none"/>
+<text x="468" y="280" class="small orange" font-weight="bold">δ</text>
+
+<!-- Motion condition -->
+<rect x="751" y="335" width="160" height="72" rx="12" class="orangeSoft" stroke="#e6b39f" stroke-width="1.5"/>
+<text x="831" y="364" text-anchor="middle" class="small orange" font-weight="bold">КРАБ</text>
+<text x="831" y="389" text-anchor="middle" class="formulaSmall orange">ω = 0</text>
+
+<!-- Equation card -->
+<rect x="44" y="644" width="912" height="300" rx="16" class="card"/>
+<text x="72" y="682" class="head">УРАВНЕНИЯ ДВИЖЕНИЯ</text>
+<text x="72" y="711" class="small muted">Для каждого колеса i ∈ {FL, FR, RL, RR} при отсутствии вращения корпуса:</text>
+
+<rect x="72" y="730" width="856" height="49" rx="9" class="blueSoft"/>
+<text x="94" y="762" class="formula blue">ω = 0</text>
+<text x="290" y="762" class="body">поступательное движение без угловой скорости корпуса</text>
+
+<text x="94" y="817" class="formulaSmall">vᵢ = (vₓ, vᵧ)</text>
+<text x="459" y="817" class="formulaSmall">|vᵢ| = √(vₓ² + vᵧ²)</text>
+<text x="94" y="858" class="formulaSmall">δᵢ = atan2(vᵧ, vₓ)</text>
+<text x="459" y="858" class="small muted">угол руления каждого колеса</text>
+<path class="rule" d="M72 878H928"/>
+<text x="94" y="910" class="body" font-weight="bold">δFL = δFR = δRL = δRR</text>
+<text x="459" y="910" class="body" font-weight="bold">скорости всех колёс равны по модулю</text>
+
+<text x="500" y="975" text-anchor="middle" class="tiny muted">Идеализированная кинематика: знаки осей, пределы руления и направление тяги проверить на вывешенном шасси.</text>
+</svg>
