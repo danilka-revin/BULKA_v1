@@ -58,6 +58,7 @@
 | Техническая спецификация платформы | [`TECHNICAL_SPECIFICATION.md`](docs/TECHNICAL_SPECIFICATION.md) | [`PDF`](docs/pdf/TECHNICAL_SPECIFICATION.pdf) |
 | Пояснительная записка | [`EXPLANATORY_NOTE_AVTOVAZ.md`](docs/EXPLANATORY_NOTE_AVTOVAZ.md) | [`PDF`](docs/pdf/EXPLANATORY_NOTE_AVTOVAZ.pdf) |
 | Краткий технический комплект | [`sud_docs.md`](docs/sud_docs.md) | [`PDF`](docs/pdf/sud_docs.pdf) |
+| Стендовый постер А2 | [`SVG-макет`](docs/poster/BULKA_v1_A2_poster.svg), [`текст доклада и Q&A`](docs/poster/defense_3min.md) | [`PDF`](docs/poster/BULKA_v1_A2_poster.pdf) |
 | Смета | [`COST_ESTIMATE.md`](docs/COST_ESTIMATE.md) | [`PDF`](docs/pdf/COST_ESTIMATE.pdf) |
 | Исходные данные сметы | [`docs/estimate/README.md`](docs/estimate/README.md) | — |
 

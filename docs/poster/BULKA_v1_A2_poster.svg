@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="594mm" viewBox="0 0 1200 1697" role="img" aria-labelledby="title desc">
+<title id="title">BULKA_v1 — проект автономной мобильной платформы 4WIS/4WID</title>
+<desc id="desc">Постер А2 о физически собранном прототипе робота BULKA_v1. Подтверждено ручное дистанционное движение. Автономные режимы ещё не испытывались по соображениям безопасности.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18b6a4"/></marker>
+ <marker id="darkArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18324a"/></marker>
+ <style>
+  .bg{fill:#f4f7fa}.navy{fill:#10263d}.card{fill:#fff;stroke:#d6e0e8;stroke-width:2}.soft{fill:#eaf1f5;stroke:#d6e0e8;stroke-width:2}.teal{fill:#18b6a4}.amber{fill:#fff2dc;stroke:#edaa43;stroke-width:2}.line{stroke:#18b6a4;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke:#7b91a3;stroke-width:2.5;fill:none;stroke-dasharray:8 8}.darkline{stroke:#18324a;stroke-width:3;fill:none;marker-end:url(#darkArrow)}
+  text{font-family:DocSvgSans,sans-serif;fill:#10263d}.white{fill:#fff}.muted{fill:#53697b}.mint{fill:#18b6a4}.orange{fill:#c77810}.h1{font-size:68px;font-weight:800;letter-spacing:1px}.sub{font-size:30px;font-weight:normal}.section{font-size:25px;font-weight:bold;letter-spacing:.4px}.cardh{font-size:21px;font-weight:bold}.body{font-size:19px}.small{font-size:16px}.tiny{font-size:14px}.label{font-size:15px;font-weight:bold;letter-spacing:1.3px}.stat{font-size:44px;font-weight:bold}.statlabel{font-size:16px;font-weight:bold}.wheel{fill:#18324a;stroke:#0b1b2b;stroke-width:3}.wheelhub{fill:#18b6a4;stroke:#fff;stroke-width:3}.bodyline{fill:#dce8ef;stroke:#18324a;stroke-width:4}.component{fill:#fff;stroke:#9bb0c0;stroke-width:2}.key{fill:#18b6a4}.warning{fill:#a96505;font-weight:800}
+ </style>
+</defs>
+<rect class="bg" width="1200" height="1697"/>
+
+<!-- HEADER -->
+<path class="navy" d="M0 0H1200V237H0Z"/>
+<path class="teal" d="M0 225H1200V237H0Z"/>
+<text x="54" y="50" class="label mint">ИНЖЕНЕРНЫЙ ПРОЕКТ · СТЕНДОВЫЙ ДОКЛАД</text>
+<text x="52" y="127" class="h1 white">BULKA_v1</text>
+<text x="56" y="174" class="sub white">Проект автономной платформы для внутренней логистики</text>
+<rect x="846" y="42" width="300" height="67" rx="33" fill="#183d54" stroke="#18b6a4" stroke-width="2"/>
+<text x="996" y="84" text-anchor="middle" class="cardh white">4WIS / 4WID</text>
+<text x="56" y="211" class="small white">Ревин Даниил · Лазарев Игорь  |  АНО ДТ «Красноярский Кванториум»</text>
+<text x="1146" y="211" text-anchor="end" class="small white">Научный руководитель: Михайлов Владислав Сергеевич</text>
+
+<!-- PROBLEM / GOAL -->
+<text x="52" y="284" class="section">ЗАДАЧА И ЦЕЛЬ</text>
+<rect x="48" y="305" width="536" height="173" rx="20" class="card"/>
+<rect x="48" y="305" width="9" height="173" rx="4" class="teal"/>
+<text x="78" y="343" class="cardh">ПРОБЛЕМА</text>
+<text x="78" y="377" class="body"><tspan x="78">Перевозка грузов внутри помещений требует</tspan><tspan x="78" dy="27">манёвренной платформы. Задача — согласовать</tspan><tspan x="78" dy="27">руление и тягу колёс, управление и датчики,</tspan><tspan x="78" dy="27">не подменяя безопасность обещанием автономии.</tspan></text>
+<rect x="604" y="305" width="548" height="173" rx="20" class="card"/>
+<rect x="604" y="305" width="9" height="173" rx="4" class="teal"/>
+<text x="634" y="343" class="cardh">ЦЕЛЬ</text>
+<text x="634" y="377" class="body"><tspan x="634">Собрать прототип 4WIS/4WID и проверить</tspan><tspan x="634" dy="27">дистанционное движение; определить безопасный</tspan><tspan x="634" dy="27">путь к последующей проверке автономии.</tspan></text>
+
+<!-- PLATFORM + STATUS -->
+<text x="52" y="526" class="section">КАК УСТРОЕНА ПЛАТФОРМА</text>
+<rect x="48" y="547" width="710" height="457" rx="22" class="card"/>
+<text x="78" y="586" class="label muted">ФУНКЦИОНАЛЬНАЯ СХЕМА · ВИД СВЕРХУ</text>
+<text x="402" y="635" text-anchor="middle" class="label muted">ПЕРЕД</text>
+<path class="darkline" d="M402 650V670"/>
+
+<!-- chassis top view -->
+<rect x="249" y="678" width="306" height="222" rx="34" class="bodyline"/>
+<path d="M278 694H526" stroke="#9bb0c0" stroke-width="2"/>
+<rect x="345" y="702" width="114" height="46" rx="13" class="component"/>
+<circle cx="402" cy="714" r="8" fill="#18b6a4"/><path d="M402 714V698" stroke="#18b6a4" stroke-width="3"/>
+<text x="402" y="739" text-anchor="middle" class="small">лидар / датчики</text>
+<rect x="287" y="768" width="230" height="53" rx="12" class="component"/>
+<text x="402" y="800" text-anchor="middle" class="cardh">Бортовой ПК</text>
+<rect x="287" y="836" width="230" height="42" rx="10" fill="#d5f3ee" stroke="#18b6a4" stroke-width="2"/>
+<text x="402" y="864" text-anchor="middle" class="small">Питание и контроллеры</text>
+
+<!-- wheels -->
+<g transform="rotate(-12 218 719)"><rect x="193" y="682" width="52" height="74" rx="18" class="wheel"/><circle cx="219" cy="719" r="11" class="wheelhub"/></g>
+<g transform="rotate(12 586 719)"><rect x="560" y="682" width="52" height="74" rx="18" class="wheel"/><circle cx="586" cy="719" r="11" class="wheelhub"/></g>
+<g transform="rotate(12 218 860)"><rect x="193" y="823" width="52" height="74" rx="18" class="wheel"/><circle cx="219" cy="860" r="11" class="wheelhub"/></g>
+<g transform="rotate(-12 586 860)"><rect x="560" y="823" width="52" height="74" rx="18" class="wheel"/><circle cx="586" cy="860" r="11" class="wheelhub"/></g>
+<path class="line" d="M164 726C137 690 144 660 177 650"/><path class="line" d="M638 726C663 690 657 660 625 650"/>
+<path class="line" d="M164 852C137 889 144 919 177 928"/><path class="line" d="M638 852C663 889 657 919 625 928"/>
+<text x="115" y="781" class="small">FL</text><text x="665" y="781" class="small">FR</text><text x="115" y="878" class="small">RL</text><text x="665" y="878" class="small">RR</text>
+<path class="dash" d="M155 962H650"/>
+<text x="78" y="976" class="tiny muted">Рис. 2 · функциональная схема платформы, вид сверху; не монтажный чертёж.</text>
+
+<!-- STATUS -->
+<rect x="782" y="547" width="370" height="457" rx="22" class="navy"/>
+<text x="812" y="588" class="label mint">РЕЗУЛЬТАТ НА СЕГОДНЯ</text>
+<text x="812" y="638" class="cardh white">Прототип собран</text>
+<circle cx="821" cy="679" r="6" fill="#18b6a4"/><text x="842" y="686" class="body white">Движение проверено</text><text x="842" y="712" class="body white">с дистанционного пульта.</text>
+<rect x="808" y="739" width="318" height="112" rx="16" class="amber"/>
+<text x="830" y="772" class="cardh orange">АВТОНОМИЯ</text>
+<text x="830" y="802" class="small"><tspan x="830">Автономные режимы пока</tspan><tspan x="830" dy="22">не испытывались: безопасность</tspan><tspan x="830" dy="22">ещё не подтверждена.</tspan></text>
+<image x="918" y="866" width="142" height="110" preserveAspectRatio="xMidYMid meet" xlink:href="../assets/estimate/wheel_hub_motor.jpg"/>
+<text x="972" y="988" text-anchor="middle" class="tiny white">Рис. 1 · мотор-колесо AOVO (пример)</text>
+
+<!-- KEY FACTS -->
+<rect x="48" y="1032" width="258" height="126" rx="18" class="card"/>
+<text x="76" y="1085" class="stat mint">4</text><text x="76" y="1120" class="statlabel">ПОВОРОТНО-ТЯГОВЫХ</text><text x="76" y="1142" class="statlabel">КОЛЁСА</text>
+<rect x="326" y="1032" width="258" height="126" rx="18" class="card"/>
+<text x="354" y="1085" class="stat mint">4WIS</text><text x="354" y="1120" class="statlabel">ИНДИВИДУАЛЬНОЕ</text><text x="354" y="1142" class="statlabel">РУЛЕНИЕ</text>
+<rect x="604" y="1032" width="258" height="126" rx="18" class="card"/>
+<text x="632" y="1085" class="stat mint">4WID</text><text x="632" y="1120" class="statlabel">ИНДИВИДУАЛЬНАЯ</text><text x="632" y="1142" class="statlabel">ТЯГА</text>
+<rect x="882" y="1032" width="270" height="126" rx="18" class="soft"/>
+<text x="908" y="1072" class="label muted">ПРОЕКТНОЕ ПИТАНИЕ</text><text x="908" y="1107" class="cardh">LiFePO4 12S3P</text><text x="908" y="1135" class="small muted">параметр проекта</text>
+
+<!-- METHODS AND TASKS -->
+<rect x="48" y="1182" width="536" height="260" rx="20" class="card"/>
+<text x="78" y="1222" class="section">МЕТОДЫ И ИНСТРУМЕНТЫ</text>
+<circle cx="84" cy="1260" r="5" class="teal"/><text x="104" y="1267" class="body">Компоновка узлов и схемы (CAD).</text>
+<circle cx="84" cy="1303" r="5" class="teal"/><text x="104" y="1310" class="body">Интеграция контроллеров и датчиков.</text>
+<circle cx="84" cy="1346" r="5" class="teal"/><text x="104" y="1353" class="body">Проверка движения с дистанционного пульта.</text>
+<circle cx="84" cy="1389" r="5" class="teal"/><text x="104" y="1396" class="body">Оценка рисков перед автономными тестами.</text>
+
+<rect x="604" y="1182" width="548" height="260" rx="20" class="card"/>
+<text x="634" y="1222" class="section">ЗАДАЧИ ПРОЕКТА</text>
+<text x="636" y="1265" class="body"><tspan class="mint" font-weight="bold">01</tspan><tspan dx="12">Связать руление и тягу четырёх колёс.</tspan></text>
+<text x="636" y="1310" class="body"><tspan class="mint" font-weight="bold">02</tspan><tspan dx="12">Объединить механику, питание и управление.</tspan></text>
+<text x="636" y="1355" class="body"><tspan class="mint" font-weight="bold">03</tspan><tspan dx="12">Проверить ручной режим и его ограничения.</tspan></text>
+<text x="636" y="1400" class="body"><tspan class="mint" font-weight="bold">04</tspan><tspan dx="12">Планировать безопасную проверку автономии.</tspan></text>
+
+<!-- CONCLUSION -->
+<rect x="48" y="1465" width="1104" height="155" rx="22" class="soft"/>
+<text x="78" y="1508" class="section">ВЫВОД</text>
+<text x="78" y="1545" class="body"><tspan x="78">Собранный прототип способен двигаться под дистанционным управлением.</tspan><tspan x="78" dy="29">Следующий этап — инструментально проверить датчики, торможение и независимый</tspan><tspan x="78" dy="29">E-STOP; к автономному движению переходить только после безопасного допуска.</tspan></text>
+<rect x="48" y="1643" width="1104" height="3" rx="1.5" class="teal"/>
+<text x="52" y="1673" class="tiny muted">Статус: физический прототип собран · подтверждено ручное управление · автономные испытания не проводились</text>
+<text x="1148" y="1673" text-anchor="end" class="tiny muted">BULKA_v1 · постер А2</text>
+</svg>
