@@ -35,7 +35,7 @@
 <rect class="card" x="690" y="378" width="390" height="208" rx="16"/>
 <text x="710" y="407" class="h">Тяга · два канала</text>
 <image x="710" y="424" width="75" height="82" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/bldc_driver.jpg"/>
-<image x="795" y="424" width="75" height="82" preserveAspectRatio="xMidYMid meet" xlink:href="scooter_hub_motor.jpg"/>
+<image x="795" y="424" width="75" height="82" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/wheel_hub_motor.jpg"/>
 <text x="710" y="526" class="tiny">ZS-Z11H</text><text x="795" y="526" class="tiny">BLDC</text>
 <text x="890" y="446" class="t">P · DIR · BRAKE · SC</text><text x="890" y="474" class="s">D3–D5, D12/D23/D24</text><text x="890" y="506" class="s">тахометрический вход SC</text><text x="890" y="532" class="tiny">правая сторона зеркалируется</text>
 <path class="line" d="M610 286H650V482H680"/>

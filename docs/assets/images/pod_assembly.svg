@@ -29,7 +29,7 @@
 <path class="line" d="M286 286H300"/><path class="line" d="M558 286H572"/>
 
 <rect class="traction" x="854" y="132" width="228" height="310" rx="16"/>
-<image x="884" y="153" width="168" height="155" preserveAspectRatio="xMidYMid meet" xlink:href="scooter_hub_motor.jpg"/>
+<image x="884" y="153" width="168" height="155" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/wheel_hub_motor.jpg"/>
 <text x="874" y="340" class="h">Тяга · отдельно</text><text x="874" y="368" class="t">BLDC мотор-колесо</text><text x="874" y="397" class="s">драйвер ZS-Z11H</text><text x="874" y="422" class="tiny">не часть ремённого привода</text>
 
 <path class="sep" d="M842 132V442"/>

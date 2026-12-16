@@ -2,11 +2,9 @@
 
 ## Силовая и управляющая архитектура
 
-Сведения о текущем исполнении сверены с `danilka-revin/Zapret` на ревизии
-`bcda258218de3ef98f4e4d3d83d153be284c6d87` от 16.12.2026. Для сборки двух
-моторных модулей используйте актуальный файл
-[`Zapret/docs/motor_modules_datasheet.md`](https://github.com/danilka-revin/Zapret/blob/main/docs/motor_modules_datasheet.md)
-и исходник `Zapret/firmware/motor_dual_module/motor_dual_module.ino`.
+Рабочая прошивка и её описание находятся в [danilka-revin/Zapret](https://github.com/danilka-revin/Zapret):
+[`docs/motor_modules_datasheet.md`](https://github.com/danilka-revin/Zapret/blob/main/docs/motor_modules_datasheet.md)
+и `firmware/motor_dual_module/motor_dual_module.ino`.
 Таблицы ниже — функциональная распиновка; до включения сверяйте их с ревизией
 прошивки, драйверами и реальной платой. Силовые цепи требуют отдельной проверки.
 

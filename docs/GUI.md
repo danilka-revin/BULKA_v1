@@ -1,6 +1,6 @@
 # ВЕБ-ПУЛЬТ И БОРТОВОЙ ЭКРАН BULKA_v1
 
-Состояние интерфейсов сверено с [danilka-revin/Zapret](https://github.com/danilka-revin/Zapret), ревизия `bcda258218de3ef98f4e4d3d83d153be284c6d87` от 16.12.2026. Рабочие HTML/JS, Flask-маршруты и API находятся в `Zapret/slam_gui/` и `Zapret/robot_control/`. Пульт и киоск используют актуальные UI, Flask-маршруты и API из этих каталогов.
+Рабочие HTML/JS, Flask-маршруты и API находятся в [danilka-revin/Zapret](https://github.com/danilka-revin/Zapret), в каталогах `slam_gui/` и `robot_control/`. Пульт и киоск используют UI, Flask-маршруты и API из этих каталогов.
 
 ## 1. Два интерфейса и область доступа
 
