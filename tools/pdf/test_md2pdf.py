@@ -257,6 +257,35 @@ def test_svg_background_becomes_a_rectangle():
     assert md2pdf._svg_with_background(plain) == plain
 
 
+def test_svg_sans_serif_uses_an_embedded_cyrillic_font(fonts):
+    pytest.importorskip("svglib")
+    from svglib import fonts as svg_fonts
+
+    mapped, exact = svg_fonts.get_global_font_map().find_font("sans-serif")
+    assert mapped == "DocSvgSans"
+    assert exact
+
+
+def test_project_svg_text_is_not_routed_to_helvetica(fonts):
+    pytest.importorskip("svglib")
+    from reportlab.graphics.shapes import String
+    from svglib.svglib import svg2rlg
+
+    diagram = ROOT / "docs/assets/images/module_circuit.svg"
+    drawing = svg2rlg(str(diagram))
+    font_names = []
+
+    def collect(node):
+        if isinstance(node, String):
+            font_names.append(node.fontName)
+        for child in getattr(node, "contents", ()) or ():
+            collect(child)
+
+    collect(drawing)
+    assert font_names
+    assert set(font_names) <= {"DocSvgSans", "DocSvgSans-Bold"}
+
+
 # --------------------------------------------------------------------------- #
 # Сборка целиком
 # --------------------------------------------------------------------------- #

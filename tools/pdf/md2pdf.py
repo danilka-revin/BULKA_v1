@@ -227,6 +227,19 @@ def register_fonts() -> dict:
                 weight="bold",
                 rlgFontName="DocSvgSans-Bold",
             )
+            # SVG files commonly use the generic CSS family `sans-serif`.
+            # svglib maps that alias to Helvetica by default, which has no Cyrillic
+            # glyphs and appears as dots in the exported diagrams. Route it through
+            # the embedded DejaVu faces too.
+            fmap.register_font(
+                "sans-serif", font_path=found["Sans"], rlgFontName="DocSvgSans"
+            )
+            fmap.register_font(
+                "sans-serif",
+                font_path=found["Sans-Bold"],
+                weight="bold",
+                rlgFontName="DocSvgSans-Bold",
+            )
             import svglib.svglib as _svg_mod
 
             _svg_mod.DEFAULT_FONT_NAME = "DocSvgSans"
