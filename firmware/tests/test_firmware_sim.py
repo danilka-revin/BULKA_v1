@@ -188,7 +188,8 @@ def test_old_binary_firmware_is_gone():
     assert not (FIRMWARE / "module_controller").exists()
     for doc in (PROTOCOL,):
         text = _text(doc)
-        assert "0xAA" not in text and "0xBB" not in text, doc
+        # Старые пары sync запрещены; одиночные значения могут быть регистрами BMS.
+        assert "0xAA 0x55" not in text and "0xBB 0x44" not in text, doc
 
 
 def test_ported_sources_keep_this_repository_layout():

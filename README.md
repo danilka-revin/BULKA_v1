@@ -35,6 +35,9 @@
 | [Механическая компоновка](docs/assets/images/pod_assembly.svg) | Функциональные элементы поворотно-тягового узла | [`TECHNICAL_SPECIFICATION.md`](docs/TECHNICAL_SPECIFICATION.md) |
 | [Карта экранов](docs/assets/images/ui_screens.svg) | Страницы интерфейсов и источники данных | [`GUI.md`](docs/GUI.md) |
 | [Обмен по USB](docs/assets/diagrams/serial-protocol.svg) | Команды, телеметрия и проверка CRC | [`SERIAL_PROTOCOL.md`](docs/SERIAL_PROTOCOL.md) |
+| [Карта коммуникаций](docs/assets/diagrams/communication-map.svg) | Отдельные интерфейсы колёс, сенсорной платы, лидара и BMS | [`SERIAL_PROTOCOL.md`](docs/SERIAL_PROTOCOL.md) |
+| [Поток данных лидара](docs/assets/diagrams/lidar-data-flow.svg) | UART → разбор кадра → ROS 2 `/scan` | [`SERIAL_PROTOCOL.md`](docs/SERIAL_PROTOCOL.md) |
+| [Поток данных BMS](docs/assets/diagrams/bms-data-flow.svg) | JBD UART, запросы чтения и статус данных | [`SERIAL_PROTOCOL.md`](docs/SERIAL_PROTOCOL.md) |
 | [Условия безопасности](docs/assets/diagrams/safety-chain.svg) | Датчики, блокировки и останов движения | [`CAUSAL_MAP.md`](docs/CAUSAL_MAP.md) |
 
 Схемы показывают архитектуру и назначение линий, но не заменяют монтажную электрическую схему конкретной ревизии платы, номиналы защиты и паспорта драйверов.
@@ -43,6 +46,7 @@
 
 | Раздел | Markdown | PDF |
 | :--- | :--- | :--- |
+| Единый технический справочник проекта | [`PROJECT_REFERENCE.md`](docs/PROJECT_REFERENCE.md) | [`PDF`](docs/pdf/PROJECT_REFERENCE.pdf) |
 | Общая конфигурация и ограничения | [`ZAPRET_SYNC.md`](docs/ZAPRET_SYNC.md) | [`PDF`](docs/pdf/ZAPRET_SYNC.pdf) |
 | Архитектура ПО | [`SOFTWARE_ARCHITECTURE.md`](docs/SOFTWARE_ARCHITECTURE.md) | [`PDF`](docs/pdf/SOFTWARE_ARCHITECTURE.pdf) |
 | Электрика и распиновки | [`ELECTRICAL_AND_PINOUTS.md`](docs/ELECTRICAL_AND_PINOUTS.md) | [`PDF`](docs/pdf/ELECTRICAL_AND_PINOUTS.pdf) |

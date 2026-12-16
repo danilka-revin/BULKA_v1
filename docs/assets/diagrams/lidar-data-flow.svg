@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">Лидар: канал данных и протоколы</title>
+<desc id="desc">Поток измерений от лидарного UART через один из драйверов до sensor_msgs LaserScan и ROS 2 топика scan, с проверкой кадра и свежести.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#625f58"/></marker><style>.bg{fill:#f6f5f2}.box{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#96928a;stroke-width:2}.warn{fill:#dedbd3;stroke:#89857d;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:19px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}.line{stroke:#625f58;stroke-width:2.4;fill:none;marker-end:url(#a)}.dash{stroke:#89857d;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#a)}</style></defs>
+<rect class="bg" width="1200" height="620" rx="24"/>
+<text x="42" y="48" class="h" font-size="26">Лидар · от UART-байтов к карте</text>
+<text x="42" y="75" class="s">Драйвер владеет последовательным портом; приложение и алгоритмы получают уже типизированный ROS 2-скан.</text>
+
+<rect class="box" x="42" y="132" width="220" height="137" rx="16"/>
+<text x="64" y="170" class="h">Лидар</text><text x="64" y="200" class="t">UART / USB-UART</text><text x="64" y="229" class="s">кадры измерений</text><text x="64" y="251" class="tiny">модель задаёт baud / формат</text>
+<rect class="soft" x="354" y="112" width="350" height="177" rx="18"/>
+<text x="378" y="150" class="h">Выбранный драйвер</text><text x="378" y="182" class="t">локально: rus_slam_lidar</text><text x="378" y="207" class="s">0x54 · ver_len 0x2C · 230400</text><text x="378" y="234" class="t">или ROS 2-драйвер модели из Zapret</text><text x="378" y="262" class="s">LDS-01/HLS-LFCD2 профиль: 0xFA · 230400</text>
+<path class="line" d="M262 200H344"/>
+<rect class="box" x="796" y="132" width="336" height="137" rx="16"/>
+<text x="820" y="170" class="h">ROS 2 · LaserScan</text><text x="820" y="200" class="t">sensor_msgs/LaserScan</text><text x="820" y="229" class="s">frame_id: lidar_link</text><text x="820" y="251" class="tiny">/scan · углы · ranges · intensities</text>
+<path class="line" d="M704 200H786"/>
+<rect class="soft" x="796" y="346" width="336" height="126" rx="16"/>
+<text x="820" y="385" class="h">Потребители</text><text x="820" y="415" class="t">локализация · карта · обзор</text><text x="820" y="445" class="s">UI / навигация читают поток,</text><text x="820" y="464" class="s">не открывают тот же UART повторно</text>
+<path class="line" d="M964 269V336"/>
+<rect class="warn" x="42" y="346" width="662" height="126" rx="16"/>
+<text x="66" y="384" class="h">Разбор и контроль качества</text><text x="66" y="414" class="t">синхронизация кадра → длина → checksum → дистанции / углы</text><text x="66" y="444" class="s">последний валидный scan · частота · возраст · число точек</text><text x="66" y="464" class="tiny">CRC/XOR проверяет случайные ошибки, но не распознаёт неверный монтаж.</text>
+<path class="dash" d="M529 289V336"/>
+<rect class="box" x="42" y="518" width="1090" height="65" rx="15"/>
+<text x="66" y="548" class="h">Нет свежего скана</text><text x="300" y="548" class="t">stale/offline → не считать путь свободным</text><text x="66" y="570" class="s">Порог свежести задаёт ПО; карта не заменяет текущие измерения и не доказывает безопасность.</text>
+</svg>

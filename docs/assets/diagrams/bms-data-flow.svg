@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">JBD BMS: телеметрия по UART</title>
+<desc id="desc">Бортовой сервер опрашивает JBD BMS запросами чтения, проверяет кадры и публикует диагностический снимок через API. Программная телеметрия не заменяет аппаратные защиты.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#625f58"/></marker><style>.bg{fill:#f6f5f2}.box{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#96928a;stroke-width:2}.warn{fill:#dedbd3;stroke:#89857d;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:19px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}.line{stroke:#625f58;stroke-width:2.4;fill:none;marker-end:url(#a)}.ret{stroke:#89857d;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#a)}</style></defs>
+<rect class="bg" width="1200" height="620" rx="24"/>
+<text x="42" y="48" class="h" font-size="26">JBD BMS · только чтение телеметрии</text>
+<text x="42" y="75" class="s">Выбранный UART принадлежит одному опрашивающему сервису; веб-клиенты получают снимок через API.</text>
+
+<rect class="box" x="42" y="132" width="235" height="134" rx="16"/>
+<text x="64" y="171" class="h">JBD BMS</text><text x="64" y="201" class="t">регистры батареи</text><text x="64" y="231" class="s">ячейки · ток · защиты</text><text x="64" y="251" class="tiny">самостоятельный BMS-контур</text>
+<rect class="soft" x="354" y="112" width="350" height="174" rx="18"/>
+<text x="378" y="150" class="h">USB-UART · 9600 8N1</text><text x="378" y="180" class="t">запрос: DD A5 reg 00 checksum 77</text><text x="378" y="207" class="s">0x03 базовое состояние · 0x04 банки</text><text x="378" y="234" class="s">каждую секунду · только запросы чтения</text><text x="378" y="262" class="tiny">TX ↔ RX, GND; уровни сверить по модели</text>
+<path class="line" d="M277 185H344"/><path class="ret" d="M354 244H320V251H287"/>
+<rect class="box" x="796" y="132" width="336" height="134" rx="16"/>
+<text x="820" y="171" class="h">Кадр ответа</text><text x="820" y="201" class="t">DD status reg len data checksum 77</text><text x="820" y="231" class="s">границы · код ответа · сумма · длина</text><text x="820" y="251" class="tiny">невалидный ответ не обновляет снимок</text>
+<path class="line" d="M704 196H786"/>
+<rect class="soft" x="796" y="344" width="336" height="126" rx="16"/>
+<text x="820" y="383" class="h">Батарейный сервис</text><text x="820" y="413" class="t">владение UART · опрос · кеш</text><text x="820" y="443" class="s">свежесть · число заявленных / полученных ячеек</text><text x="820" y="462" class="tiny">API /api/battery · CSV по свежему снимку</text>
+<path class="line" d="M964 266V334"/>
+<rect class="box" x="42" y="344" width="662" height="126" rx="16"/>
+<text x="66" y="382" class="h">Валидация и безопасное поведение</text><text x="66" y="412" class="t">основной ответ или пропуск / ошибка / таймаут → сохранить причину</text><text x="66" y="442" class="s">опрос: 0x03 + 0x04; возраст данных; полная ли выборка ячеек</text><text x="66" y="462" class="tiny">BMS защиты действуют аппаратно; API/экран/ROS не заменяют их.</text>
+<path class="ret" d="M529 286V334"/>
+<rect class="warn" x="42" y="518" width="1090" height="65" rx="15"/>
+<text x="66" y="548" class="h">Не смешивать источники</text><text x="314" y="548" class="t">JBD UART = данные BMS; ROS /battery здесь расчёт из модулей колёс.</text><text x="66" y="570" class="s">Перед подключением подтвердить модель, распиновку, уровни сигнала и изоляцию интерфейса.</text>
+</svg>
