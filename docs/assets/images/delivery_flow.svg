@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" style="background:#171717; font-family:'Segoe UI',Roboto,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" style="background:#171717; font-family:DocSvgSans,sans-serif;">
   <defs>
     <linearGradient id="dc" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#282828"/>
