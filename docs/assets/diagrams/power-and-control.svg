@@ -1,17 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
-<title id="title">Схема питания и сигналов BULKA_v1</title><desc id="desc">Силовая шина от батареи и E-STOP к тяговым, рулевым драйверам и DC-DC, отдельно показаны USB-сигналы к контроллерам и датчикам.</desc>
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77756f"/></marker><style>.bg{fill:#f6f5f2}.node{fill:#fff;stroke:#aaa69d;stroke-width:2}.power{fill:#e9e7e1;stroke:#8e8a82;stroke-width:2}.safe{fill:#dcd9d1;stroke:#77736b;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#1b1b1a}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#333230}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#42413e}.p{stroke:#77756f;stroke-width:3;fill:none;marker-end:url(#a)}.sig{stroke:#a7a39b;stroke-width:2.2;fill:none;stroke-dasharray:8 6;marker-end:url(#a)}</style></defs>
-<rect class="bg" width="1120" height="560" rx="24"/><text x="40" y="46" class="h" font-size="25">Питание приводов и сигнальные связи</text><text x="40" y="72" class="s">Силовая цепь (сплошная) отделена от сигналов USB/управления (пунктир)</text>
-<rect class="node" x="42" y="180" width="150" height="92" rx="16"/><text x="66" y="216" class="h">LiFePO₄</text><text x="66" y="243" class="t">12S · до 43,8 В</text>
-<rect class="safe" x="237" y="180" width="175" height="92" rx="16"/><text x="261" y="216" class="h">Защита питания</text><text x="261" y="243" class="t">Предохранитель</text><text x="261" y="261" class="s">E-STOP в силовой цепи</text>
-<path class="p" d="M192 226H228"/><path class="p" d="M412 226H465"/><path d="M465 128V370" stroke="#77756f" stroke-width="3" fill="none"/>
-<rect class="power" x="520" y="103" width="235" height="96" rx="16"/><text x="545" y="139" class="h">2 × тяговый драйвер</text><text x="545" y="166" class="t">ZS-Z11H · по два канала</text><text x="545" y="185" class="s">защищённое питание каждого</text>
-<rect class="power" x="520" y="248" width="235" height="96" rx="16"/><text x="545" y="284" class="h">4 × рулевой драйвер</text><text x="545" y="311" class="t">TB6600 · по одному на колесо</text><text x="545" y="330" class="s">защищённое питание каждого</text>
-<rect class="power" x="520" y="393" width="235" height="96" rx="16"/><text x="545" y="429" class="h">DC-DC логики</text><text x="545" y="456" class="t">Входной запас ≥ 60 В</text><text x="545" y="475" class="s">выходы по требованиям плат</text>
-<path class="p" d="M465 151H510"/><path class="p" d="M465 296H510"/><path class="p" d="M465 441H510"/>
-<rect class="node" x="842" y="160" width="235" height="116" rx="16"/><text x="867" y="197" class="h">Моторные модули</text><text x="867" y="226" class="t">FRONT · REAR · fw30</text><text x="867" y="251" class="s">Mega · оптика · KY-040</text>
-<rect class="node" x="842" y="342" width="235" height="116" rx="16"/><text x="867" y="379" class="h">Компьютер и датчики</text><text x="867" y="408" class="t">Ubuntu · сенсорная плата v5</text><text x="867" y="433" class="s">камеры · лидар · BMS</text>
-<path class="sig" d="M755 150H812V196H832"/><path class="sig" d="M755 296H802V230H832"/><path class="sig" d="M755 441H832"/>
-<text x="842" y="497" class="s">Точные токи, сечение проводов и предохранители</text><text x="842" y="515" class="s">рассчитать по установленным компонентам и даташитам.</text>
-<text x="42" y="529" class="s">Проверить общую землю, отсутствие конфликта источников 5 В, входные уровни и безопасное состояние при сбросе.</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+<title id="title">Питание приводов и сигнальные связи</title>
+<desc id="desc">Аккумулятор проходит через главную защиту и независимый E-STOP на силовую шину; от неё расходятся защищённые ветви к тяговым, рулевым драйверам и DC-DC логики. Фото компонентов справочные.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b4944"/></marker>
+ <style>
+  .bg{fill:#f6f5f2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#949087;stroke-width:2}.safe{fill:#dedbd3;stroke:#89857d;stroke-width:2}
+  .h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}
+  .line{stroke:#55534e;stroke-width:2.6;fill:none;marker-end:url(#arrow)}.bus{stroke:#77736b;stroke-width:3;fill:none}.photo{fill:#fff;stroke:#b1ada5;stroke-width:1.3}
+ </style>
+</defs>
+<rect class="bg" width="1120" height="720" rx="22"/>
+<text x="40" y="43" class="h" font-size="25">Питание приводов и сигнальные связи</text>
+<text x="40" y="70" class="s">Силовая цепь показана сплошной линией; управление и телеметрия идут отдельно по USB.</text>
+
+<rect class="card" x="38" y="112" width="305" height="152" rx="15"/>
+<image x="54" y="132" width="88" height="104" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/lifepo4_32700.jpg"/>
+<text x="154" y="151" class="h">АКБ LiFePO₄</text><text x="154" y="179" class="t">12S3P · 38,4 В</text><text x="154" y="204" class="t">до 43,8 В при заряде</text><text x="154" y="232" class="s">Состав — на схеме батареи</text>
+
+<rect class="safe" x="405" y="112" width="315" height="152" rx="15"/>
+<image x="420" y="131" width="69" height="76" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/maxi_fuse.jpg"/>
+<image x="496" y="131" width="69" height="76" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/estop_switch.jpg"/>
+<text x="420" y="230" class="tiny">F1</text><text x="496" y="230" class="tiny">E-STOP</text>
+<text x="578" y="151" class="h">Защита</text><text x="578" y="179" class="t">F1 у источника</text><text x="578" y="204" class="s">физический разрыв</text><text x="578" y="230" class="s">силовой цепи</text>
+
+<rect class="soft" x="782" y="112" width="300" height="152" rx="15"/>
+<image x="800" y="137" width="82" height="82" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/xt90s.jpg"/>
+<text x="898" y="151" class="h">Силовая шина</text><text x="898" y="180" class="t">разводка по ветвям</text><text x="898" y="207" class="s">каждую ветвь защитить</text><text x="898" y="232" class="s">по её проводу и нагрузке</text>
+<path class="line" d="M343 188H395"/><path class="line" d="M720 188H772"/>
+
+<!-- Distribution bus is placed in the blank gap above the three protected branches. -->
+<path class="bus" d="M932 264V316H198M198 316H922"/>
+<path class="line" d="M198 316V350"/><path class="line" d="M560 316V350"/><path class="line" d="M922 316V350"/>
+
+<rect class="card" x="38" y="360" width="320" height="186" rx="15"/>
+<image x="54" y="390" width="92" height="102" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/bldc_driver.jpg"/>
+<text x="160" y="397" class="h">Тяговые приводы</text><text x="160" y="426" class="t">4 × ZS-Z11H</text><text x="160" y="451" class="s">два канала в модуле</text><text x="160" y="475" class="s">по одному BLDC на колесо</text><text x="160" y="510" class="tiny">защищённое ответвление</text>
+
+<rect class="card" x="400" y="360" width="320" height="186" rx="15"/>
+<image x="416" y="390" width="92" height="102" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/tb6600.jpg"/>
+<text x="522" y="397" class="h">Рулевые приводы</text><text x="522" y="426" class="t">4 × TB6600</text><text x="522" y="451" class="s">по одному на NEMA 23</text><text x="522" y="475" class="s">на FRONT и REAR</text><text x="522" y="510" class="tiny">защищённое ответвление</text>
+
+<rect class="card" x="762" y="360" width="320" height="186" rx="15"/>
+<image x="778" y="390" width="92" height="102" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/dcdc_24v.jpg"/>
+<text x="884" y="397" class="h">DC-DC логики</text><text x="884" y="426" class="t">Mega · ПК · датчики</text><text x="884" y="451" class="s">входной запас ≥ 60 В</text><text x="884" y="475" class="s">выход по паспортам плат</text><text x="884" y="510" class="tiny">отдельные источники/ветви</text>
+
+<rect class="soft" x="38" y="578" width="1044" height="92" rx="14"/>
+<text x="58" y="609" class="t" font-weight="bold">Контроль перед включением</text>
+<text x="58" y="636" class="s">Номиналы F1 и ответвлений, сечение проводников, уровни драйверов, общую землю и путь E-STOP определить по фактическим компонентам.</text>
+<text x="58" y="656" class="s">Фото иллюстративные; рисунок функциональный и не задаёт готовую монтажную распиновку.</text>
 </svg>

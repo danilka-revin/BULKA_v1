@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="1320" viewBox="0 0 1120 1320" role="img" aria-labelledby="title desc">
+<title id="title">Функциональная схема аккумулятора LiFePO4 12S3P</title>
+<desc id="desc">Тридцать шесть элементов по 3,2 вольта и 6 ампер-часов образуют двенадцать параллельных групп по три элемента, соединённых последовательно. Показаны контрольные выводы BMS, главная защита и иллюстративные фотографии компонентов; схема не является инструкцией по сварке или подключению выводов конкретной BMS.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b4944"/></marker>
+  <style>
+    .bg{fill:#f6f5f2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.panel{fill:#e9e7e1;stroke:#96928a;stroke-width:2}.warn{fill:#f1e9dd;stroke:#9c8264;stroke-width:2}
+    .h{font-family:DocSvgSans,sans-serif;font-size:20px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:15px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}
+    .wire{stroke:#4b4944;stroke-width:2.8;fill:none;marker-end:url(#arrow)}.guide{stroke:#8a867e;stroke-width:2;fill:none;stroke-dasharray:7 5}.cell{fill:#dce7ec;stroke:#566873;stroke-width:1.5}.cap{fill:#566873}.node{fill:#4b4944}.photo{fill:#fff;stroke:#b1ada5;stroke-width:1.5}
+  </style>
+</defs>
+<rect class="bg" width="1120" height="1320" rx="22"/>
+<text id="title" x="38" y="42" class="h" font-size="25">Аккумулятор LiFePO₄ · схема состава 12S3P</text>
+<text x="40" y="69" class="s">Проектная конфигурация: 36 ячеек 32700 · 3,2 В · 6 А·ч каждая · оценочно 38,4 В / 18 А·ч</text>
+<rect class="warn" x="38" y="86" width="1044" height="58" rx="12"/>
+<text x="56" y="111" class="t" font-weight="bold">Функциональная схема, не монтажная инструкция.</text>
+<text x="56" y="132" class="s">Точные токи, предохранитель, BMS, выводы и порядок монтажа подтверждать по выбранным даташитам.</text>
+<text x="40" y="177" class="h">1. Двенадцать групп последовательно; в каждой группе три ячейки параллельно</text>
+
+<!-- Series groups, serpentine order: G01→G04, G05←G08, G09→G12. -->
+<g>
+  <rect class="card" x="38" y="196" width="238" height="112" rx="14"/><text x="52" y="221" class="h">G01 · 3P</text><text x="52" y="292" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="190" y="229" width="20" height="49" rx="8"/><rect class="cap" x="196" y="224" width="8" height="6" rx="2"/><rect class="cell" x="216" y="229" width="20" height="49" rx="8"/><rect class="cap" x="222" y="224" width="8" height="6" rx="2"/><rect class="cell" x="242" y="229" width="20" height="49" rx="8"/><rect class="cap" x="248" y="224" width="8" height="6" rx="2"/>
+  <rect class="card" x="314" y="196" width="238" height="112" rx="14"/><text x="328" y="221" class="h">G02 · 3P</text><text x="328" y="292" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="466" y="229" width="20" height="49" rx="8"/><rect class="cap" x="472" y="224" width="8" height="6" rx="2"/><rect class="cell" x="492" y="229" width="20" height="49" rx="8"/><rect class="cap" x="498" y="224" width="8" height="6" rx="2"/><rect class="cell" x="518" y="229" width="20" height="49" rx="8"/><rect class="cap" x="524" y="224" width="8" height="6" rx="2"/>
+  <rect class="card" x="590" y="196" width="238" height="112" rx="14"/><text x="604" y="221" class="h">G03 · 3P</text><text x="604" y="292" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="742" y="229" width="20" height="49" rx="8"/><rect class="cap" x="748" y="224" width="8" height="6" rx="2"/><rect class="cell" x="768" y="229" width="20" height="49" rx="8"/><rect class="cap" x="774" y="224" width="8" height="6" rx="2"/><rect class="cell" x="794" y="229" width="20" height="49" rx="8"/><rect class="cap" x="800" y="224" width="8" height="6" rx="2"/>
+  <rect class="card" x="866" y="196" width="216" height="112" rx="14"/><text x="880" y="221" class="h">G04 · 3P</text><text x="880" y="292" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="1000" y="229" width="20" height="49" rx="8"/><rect class="cap" x="1006" y="224" width="8" height="6" rx="2"/><rect class="cell" x="1026" y="229" width="20" height="49" rx="8"/><rect class="cap" x="1032" y="224" width="8" height="6" rx="2"/><rect class="cell" x="1052" y="229" width="20" height="49" rx="8"/><rect class="cap" x="1058" y="224" width="8" height="6" rx="2"/>
+
+  <rect class="card" x="38" y="348" width="238" height="112" rx="14"/><text x="52" y="373" class="h">G08 · 3P</text><text x="52" y="444" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="190" y="381" width="20" height="49" rx="8"/><rect class="cap" x="196" y="376" width="8" height="6" rx="2"/><rect class="cell" x="216" y="381" width="20" height="49" rx="8"/><rect class="cap" x="222" y="376" width="8" height="6" rx="2"/><rect class="cell" x="242" y="381" width="20" height="49" rx="8"/><rect class="cap" x="248" y="376" width="8" height="6" rx="2"/>
+  <rect class="card" x="314" y="348" width="238" height="112" rx="14"/><text x="328" y="373" class="h">G07 · 3P</text><text x="328" y="444" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="466" y="381" width="20" height="49" rx="8"/><rect class="cap" x="472" y="376" width="8" height="6" rx="2"/><rect class="cell" x="492" y="381" width="20" height="49" rx="8"/><rect class="cap" x="498" y="376" width="8" height="6" rx="2"/><rect class="cell" x="518" y="381" width="20" height="49" rx="8"/><rect class="cap" x="524" y="376" width="8" height="6" rx="2"/>
+  <rect class="card" x="590" y="348" width="238" height="112" rx="14"/><text x="604" y="373" class="h">G06 · 3P</text><text x="604" y="444" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="742" y="381" width="20" height="49" rx="8"/><rect class="cap" x="748" y="376" width="8" height="6" rx="2"/><rect class="cell" x="768" y="381" width="20" height="49" rx="8"/><rect class="cap" x="774" y="376" width="8" height="6" rx="2"/><rect class="cell" x="794" y="381" width="20" height="49" rx="8"/><rect class="cap" x="800" y="376" width="8" height="6" rx="2"/>
+  <rect class="card" x="866" y="348" width="216" height="112" rx="14"/><text x="880" y="373" class="h">G05 · 3P</text><text x="880" y="444" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="1000" y="381" width="20" height="49" rx="8"/><rect class="cap" x="1006" y="376" width="8" height="6" rx="2"/><rect class="cell" x="1026" y="381" width="20" height="49" rx="8"/><rect class="cap" x="1032" y="376" width="8" height="6" rx="2"/><rect class="cell" x="1052" y="381" width="20" height="49" rx="8"/><rect class="cap" x="1058" y="376" width="8" height="6" rx="2"/>
+
+  <rect class="card" x="38" y="500" width="238" height="112" rx="14"/><text x="52" y="525" class="h">G09 · 3P</text><text x="52" y="596" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="190" y="533" width="20" height="49" rx="8"/><rect class="cap" x="196" y="528" width="8" height="6" rx="2"/><rect class="cell" x="216" y="533" width="20" height="49" rx="8"/><rect class="cap" x="222" y="528" width="8" height="6" rx="2"/><rect class="cell" x="242" y="533" width="20" height="49" rx="8"/><rect class="cap" x="248" y="528" width="8" height="6" rx="2"/>
+  <rect class="card" x="314" y="500" width="238" height="112" rx="14"/><text x="328" y="525" class="h">G10 · 3P</text><text x="328" y="596" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="466" y="533" width="20" height="49" rx="8"/><rect class="cap" x="472" y="528" width="8" height="6" rx="2"/><rect class="cell" x="492" y="533" width="20" height="49" rx="8"/><rect class="cap" x="498" y="528" width="8" height="6" rx="2"/><rect class="cell" x="518" y="533" width="20" height="49" rx="8"/><rect class="cap" x="524" y="528" width="8" height="6" rx="2"/>
+  <rect class="card" x="590" y="500" width="238" height="112" rx="14"/><text x="604" y="525" class="h">G11 · 3P</text><text x="604" y="596" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="742" y="533" width="20" height="49" rx="8"/><rect class="cap" x="748" y="528" width="8" height="6" rx="2"/><rect class="cell" x="768" y="533" width="20" height="49" rx="8"/><rect class="cap" x="774" y="528" width="8" height="6" rx="2"/><rect class="cell" x="794" y="533" width="20" height="49" rx="8"/><rect class="cap" x="800" y="528" width="8" height="6" rx="2"/>
+  <rect class="card" x="866" y="500" width="216" height="112" rx="14"/><text x="880" y="525" class="h">G12 · 3P</text><text x="880" y="596" class="s">3,2 В · 18 А·ч</text><rect class="cell" x="1000" y="533" width="20" height="49" rx="8"/><rect class="cap" x="1006" y="528" width="8" height="6" rx="2"/><rect class="cell" x="1026" y="533" width="20" height="49" rx="8"/><rect class="cap" x="1032" y="528" width="8" height="6" rx="2"/><rect class="cell" x="1052" y="533" width="20" height="49" rx="8"/><rect class="cap" x="1058" y="528" width="8" height="6" rx="2"/>
+<path d="M190 226H262M190 279H262" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M466 226H538M466 279H538" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M742 226H814M742 279H814" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M1000 226H1072M1000 279H1072" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M190 378H262M190 431H262" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M466 378H538M466 431H538" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M742 378H814M742 431H814" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M1000 378H1072M1000 431H1072" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M190 530H262M190 583H262" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M466 530H538M466 583H538" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M742 530H814M742 583H814" stroke="#566873" stroke-width="2" fill="none"/>
+<path d="M1000 530H1072M1000 583H1072" stroke="#566873" stroke-width="2" fill="none"/>
+</g>
+<!-- Series links between the group cards. -->
+<path class="wire" d="M276 252H305"/><path class="wire" d="M552 252H581"/><path class="wire" d="M828 252H857"/>
+<path class="wire" d="M974 308V342"/>
+<path class="wire" d="M866 404H838"/><path class="wire" d="M590 404H562"/><path class="wire" d="M314 404H286"/>
+<path class="wire" d="M157 460V484H25V556H30"/>
+<path class="wire" d="M276 556H305"/><path class="wire" d="M552 556H581"/><path class="wire" d="M828 556H857"/>
+<text x="40" y="638" class="s">Суммарно: 12S3P · 38,4 В номинально · 18 А·ч · около 691 Вт·ч; верхнее напряжение заряда по проекту 43,8 В.</text>
+
+<text x="40" y="681" class="h">2. Контрольные точки BMS</text>
+<text x="40" y="704" class="s">Типовая цепочка sense B0–B12: от общего минуса через каждую перемычку групп до плюса пакета.</text>
+<path d="M55 744H1065" stroke="#77756f" stroke-width="2"/>
+<g class="tiny" text-anchor="middle">
+  <circle class="node" cx="58" cy="744" r="5"/><text x="58" y="766">B0</text><circle class="node" cx="142" cy="744" r="5"/><text x="142" y="766">B1</text>
+  <circle class="node" cx="226" cy="744" r="5"/><text x="226" y="766">B2</text><circle class="node" cx="310" cy="744" r="5"/><text x="310" y="766">B3</text>
+  <circle class="node" cx="394" cy="744" r="5"/><text x="394" y="766">B4</text><circle class="node" cx="478" cy="744" r="5"/><text x="478" y="766">B5</text>
+  <circle class="node" cx="562" cy="744" r="5"/><text x="562" y="766">B6</text><circle class="node" cx="646" cy="744" r="5"/><text x="646" y="766">B7</text>
+  <circle class="node" cx="730" cy="744" r="5"/><text x="730" y="766">B8</text><circle class="node" cx="814" cy="744" r="5"/><text x="814" y="766">B9</text>
+  <circle class="node" cx="898" cy="744" r="5"/><text x="898" y="766">B10</text><circle class="node" cx="982" cy="744" r="5"/><text x="982" y="766">B11</text>
+  <circle class="node" cx="1066" cy="744" r="5"/><text x="1066" y="766">B12</text>
+</g>
+<text x="40" y="793" class="s">Нумерация на конкретном разъёме, порядок подключения и допустимую разность потенциалов сверить с инструкцией выбранной BMS.</text>
+
+<text x="40" y="836" class="h">3. Защищённый силовой и зарядный интерфейс</text>
+<rect class="panel" x="40" y="854" width="300" height="118" rx="14"/><text x="58" y="884" class="h">Пакет 12S3P</text><text x="58" y="912" class="t">36 ячеек · sense B0–B12</text><text x="58" y="940" class="s">Силовые выводы по выбранной BMS</text>
+<path class="wire" d="M340 912H386"/>
+<rect class="card" x="396" y="854" width="310" height="118" rx="14"/><image x="410" y="870" width="86" height="86" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/bms_12s.jpg"/><text x="508" y="884" class="h">BMS 12S</text><text x="508" y="912" class="t">баланс · защита</text><text x="508" y="940" class="s">точная модель/пины проверить</text>
+<path class="wire" d="M706 912H752"/>
+<rect class="panel" x="762" y="854" width="318" height="118" rx="14"/><image x="778" y="870" width="78" height="78" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/maxi_fuse.jpg"/><text x="868" y="884" class="h">Защита выхода</text><text x="868" y="912" class="t">F1 + силовой E-STOP</text><text x="868" y="940" class="tiny">номинал F1 — по расчёту</text>
+<rect class="card" x="40" y="991" width="300" height="76" rx="12"/>
+<image x="50" y="1000" width="58" height="58" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/charger_12s.jpg"/>
+<text x="120" y="1020" class="t" font-weight="bold">Зарядное LiFePO₄ 12S</text><text x="120" y="1045" class="s">проект: 43,8 В</text>
+<path class="wire" d="M340 1029H370V985H551V972"/>
+<rect class="warn" x="390" y="991" width="690" height="76" rx="12"/>
+<text x="410" y="1019" class="t" font-weight="bold">Заряжать только через предусмотренный порт выбранной BMS.</text>
+<text x="410" y="1045" class="s">Профиль/ток/полярность, B−/P−/C− и клеммы — только по её паспорту.</text>
+
+<text x="40" y="1102" class="h">Фото-примеры комплектующих из сметы — не подтверждение установленной модели</text>
+<g>
+  <rect class="photo" x="38" y="1120" width="166" height="132" rx="10"/><image x="48" y="1130" width="65" height="70" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/lifepo4_32700.jpg"/><text x="119" y="1153" class="s">Ячейка</text><text x="119" y="1172" class="s">32700</text><text x="48" y="1233" class="tiny">1 · 3,2 В / 6 А·ч</text>
+  <rect class="photo" x="216" y="1120" width="166" height="132" rx="10"/><image x="226" y="1130" width="65" height="70" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/holder_32700.jpg"/><text x="297" y="1153" class="s">Холдер</text><text x="297" y="1172" class="s">32700</text><text x="226" y="1233" class="tiny">2 · держатель ячеек</text>
+  <rect class="photo" x="394" y="1120" width="166" height="132" rx="10"/><image x="404" y="1130" width="65" height="70" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/nickel_strip.jpg"/><text x="475" y="1153" class="s">Лента</text><text x="475" y="1172" class="s">соединений</text><text x="404" y="1233" class="tiny">3 · материал по расчёту</text>
+  <rect class="photo" x="572" y="1120" width="166" height="132" rx="10"/><image x="582" y="1130" width="65" height="70" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/bms_12s.jpg"/><text x="653" y="1153" class="s">Плата</text><text x="653" y="1172" class="s">BMS 12S</text><text x="582" y="1233" class="tiny">4 · модель уточнить</text>
+  <rect class="photo" x="750" y="1120" width="166" height="132" rx="10"/><image x="760" y="1130" width="65" height="70" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/maxi_fuse.jpg"/><text x="831" y="1153" class="s">Держатель</text><text x="831" y="1172" class="s">предохранителя</text><text x="760" y="1233" class="tiny">5 · номинал рассчитать</text>
+  <rect class="photo" x="928" y="1120" width="154" height="132" rx="10"/><image x="938" y="1130" width="65" height="70" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/charger_12s.jpg"/><text x="1009" y="1153" class="s">Зарядное</text><text x="1009" y="1172" class="s">12S</text><text x="938" y="1233" class="tiny">6 · 43,8 В по проекту</text>
+</g>
+<text x="40" y="1292" class="tiny">Сборку и испытания литиевого пакета поручать квалифицированному специалисту; не работать с открытыми ячейками под нагрузкой.</text>
+</svg>

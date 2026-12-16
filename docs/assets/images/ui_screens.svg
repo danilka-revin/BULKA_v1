@@ -1,20 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" role="img" aria-labelledby="title desc">
-<title id="title">Карта экранов и источников данных BULKA_v1</title><desc id="desc">Сводка экранов веб-пульта и киоска, сгруппированная по управлению, датчикам, навигации и обслуживанию; для каждого экрана показан основной источник.</desc>
-<defs><style>.bg{fill:#f6f5f2}.box{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#aaa69d;stroke-width:2}.safe{fill:#dedbd3;stroke:#858078;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:20px;font-weight:bold;fill:#1b1b1a}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#333230}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#42413e}.rule{stroke:#d4d1ca;stroke-width:1.3}</style></defs>
-<rect class="bg" width="1040" height="660" rx="24"/><text x="40" y="44" class="h" font-size="25">Экраны BULKA_v1 · карта функций и данных</text><text x="40" y="71" class="s">Разделение UI по задаче; готовность определяется сервером и валидностью источников.</text>
-<rect class="soft" x="38" y="105" width="462" height="475" rx="18"/><text x="64" y="145" class="h">Пульт оператора · :8080</text>
-<text x="64" y="183" class="t">Обзор / сводка</text><text x="265" y="183" class="s">шасси · камера · батарея · журнал</text><line class="rule" x1="64" y1="198" x2="474" y2="198"/>
-<text x="64" y="229" class="t">Устройства / подключения</text><text x="265" y="229" class="s">назначение портов · онлайн-состояние</text><line class="rule" x1="64" y1="244" x2="474" y2="244"/>
-<text x="64" y="275" class="t">Датчики / батарея</text><text x="265" y="275" class="s">sensor v5 · BMS · камеры · Kinect</text><line class="rule" x1="64" y1="290" x2="474" y2="290"/>
-<text x="64" y="321" class="t">Ходовая / управление</text><text x="265" y="321" class="s">4 wheel roles · commands · interlocks</text><line class="rule" x1="64" y1="336" x2="474" y2="336"/>
-<text x="64" y="367" class="t">Карта / навигация</text><text x="265" y="367" class="s">live /scan · маршрут · статус</text><line class="rule" x1="64" y1="382" x2="474" y2="382"/>
-<text x="64" y="413" class="t">Доставка / автономность</text><text x="265" y="413" class="s">сухой прогон · явный запуск</text><line class="rule" x1="64" y1="428" x2="474" y2="428"/>
-<text x="64" y="459" class="t">Инженерный пульт /console</text><text x="265" y="459" class="s">сервис · безопасность · журнал</text><line class="rule" x1="64" y1="474" x2="474" y2="474"/>
-<text x="64" y="512" class="s">Источники: `/api/state`, устройства, `/scan`, serial APIs</text><text x="64" y="538" class="s">Действия — только с проверкой сессии и серверным guard.</text>
-<rect class="box" x="540" y="105" width="462" height="276" rx="18"/><text x="566" y="145" class="h">Киоск на борту · :8090</text><text x="566" y="183" class="t">Локальный экран</text><text x="752" y="183" class="s">статус · обзор · камеры</text><line class="rule" x1="566" y1="198" x2="976" y2="198"/>
-<text x="566" y="229" class="t">2D-лидар / 3D Kinect</text><text x="752" y="229" class="s">скан и глубина отдельно</text><line class="rule" x1="566" y1="244" x2="976" y2="244"/>
-<text x="566" y="275" class="t">Руление / тяга</text><text x="752" y="275" class="s">короткая авторизованная сессия</text><line class="rule" x1="566" y1="290" x2="976" y2="290"/>
-<text x="566" y="321" class="t">Сервисные страницы</text><text x="752" y="321" class="s">карта · навигация · устройства</text><text x="566" y="357" class="s">Локальный PIN не равен PIN замка грузового отсека.</text>
-<rect class="safe" x="540" y="414" width="462" height="166" rx="18"/><text x="566" y="454" class="h">Общие правила представления</text><text x="566" y="488" class="t">Нет данных ≠ нулевое измерение</text><text x="566" y="517" class="t">Изображение/карта ≠ live-сенсор</text><text x="566" y="546" class="t">Software E-STOP ≠ разрыв силовой цепи</text>
-<text x="40" y="622" class="s">Подробности маршрутов и действий — в GUI.md, MAIN_SCREEN.md, SERVICE_CONSOLE.md и RUN_AND_ACCESS.md.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+<title id="title">Экраны BULKA_v1 и источники данных</title>
+<desc id="desc">Схема разделяет функции веб-пульта оператора и локального киоска. Она показывает серверные источники и предупреждает, что интерфейс не заменяет физическую проверку.</desc>
+<defs>
+ <style>
+  .bg{fill:#f6f5f2}.panel{fill:#e9e7e1;stroke:#aaa69d;stroke-width:2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#dedbd3;stroke:#89857d;stroke-width:2}
+  .h{font-family:DocSvgSans,sans-serif;font-size:20px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}.rule{stroke:#c7c3bb;stroke-width:1.3}
+ </style>
+</defs>
+<rect class="bg" width="1120" height="760" rx="22"/>
+<text x="40" y="43" class="h" font-size="25">Экраны BULKA_v1 · функции и источники данных</text>
+<text x="40" y="70" class="s">Интерфейсы показывают состояние; готовность к движению определяется проверкой сервером и валидностью источников.</text>
+
+<rect class="panel" x="38" y="112" width="520" height="548" rx="18"/>
+<text x="62" y="153" class="h">Пульт оператора · :8080</text>
+<text x="62" y="183" class="s">Страница / роль</text><text x="302" y="183" class="s">Данные / действия</text>
+<path class="rule" d="M60 196H536"/>
+<text x="62" y="228" class="t">Обзор</text><text x="302" y="228" class="s">шасси · камера · батарея</text><path class="rule" d="M60 246H536"/>
+<text x="62" y="278" class="t">Устройства</text><text x="302" y="278" class="s">порты · владелец · online</text><path class="rule" d="M60 296H536"/>
+<text x="62" y="328" class="t">Датчики</text><text x="302" y="328" class="s">sensor v5 · BMS · Kinect</text><path class="rule" d="M60 346H536"/>
+<text x="62" y="378" class="t">Ходовая</text><text x="302" y="378" class="s">роли · команды · блокировки</text><path class="rule" d="M60 396H536"/>
+<text x="62" y="428" class="t">Карта / навигация</text><text x="302" y="428" class="s">/scan · маршрут · статус</text><path class="rule" d="M60 446H536"/>
+<text x="62" y="478" class="t">Доставка</text><text x="302" y="478" class="s">сухой прогон · явный запуск</text><path class="rule" d="M60 496H536"/>
+<text x="62" y="528" class="t">Сервис</text><text x="302" y="528" class="s">консоль · журнал · проверка</text>
+<rect class="card" x="60" y="557" width="476" height="78" rx="12"/>
+<text x="78" y="587" class="s">Источники: /api/state · serial APIs · устройства · /scan</text><text x="78" y="614" class="tiny">Действия требуют авторизации, актуальной сессии и server guard.</text>
+
+<rect class="card" x="582" y="112" width="500" height="390" rx="18"/>
+<text x="606" y="153" class="h">Киоск на борту · :8090</text>
+<text x="606" y="184" class="s">Локальный экран; доступ и набор функций отличаются от пульта.</text>
+<path class="rule" d="M604 198H1060"/>
+<text x="606" y="232" class="t">Обзор и состояние</text><text x="842" y="232" class="s">батарея · камеры · статус</text><path class="rule" d="M604 250H1060"/>
+<text x="606" y="284" class="t">2D-лидар / 3D Kinect</text><text x="842" y="284" class="s">скан · глубина отдельно</text><path class="rule" d="M604 302H1060"/>
+<text x="606" y="336" class="t">Руление и тяга</text><text x="842" y="336" class="s">короткая авторизованная сессия</text><path class="rule" d="M604 354H1060"/>
+<text x="606" y="388" class="t">Сервисные страницы</text><text x="842" y="388" class="s">карта · навигация · устройства</text>
+<text x="606" y="431" class="tiny">Локальный PIN не является PIN-кодом физического замка.</text>
+<text x="606" y="463" class="tiny">Киоск не заменяет операторский осмотр и аппаратный E-STOP.</text>
+
+<rect class="soft" x="582" y="526" width="500" height="134" rx="18"/>
+<text x="606" y="563" class="h">Правила чтения</text>
+<text x="606" y="594" class="t">Нет данных ≠ нулевое измерение.</text>
+<text x="606" y="621" class="t">Снимок/карта ≠ live-сенсор.</text>
+<text x="606" y="648" class="s">Software E-STOP ≠ физический разрыв цепи.</text>
+
+<text x="40" y="706" class="s">Схема интерфейсов не является перечнем всех разрешённых операций. Маршруты экранов описаны в GUI.md и SERVICE_CONSOLE.md.</text>
 </svg>

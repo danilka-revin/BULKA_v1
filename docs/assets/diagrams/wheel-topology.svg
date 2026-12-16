@@ -1,14 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" role="img" aria-labelledby="title desc">
-<title id="title">Распределение колёс по контроллерам</title><desc id="desc">Вид сверху платформы, показывающий адреса колёс FL, FR, RL, RR и две пары моторных модулей FRONT и REAR.</desc>
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77756f"/></marker><style>.bg{fill:#f6f5f2}.chassis{fill:#e9e7e1;stroke:#aaa69d;stroke-width:3}.wheel{fill:#fff;stroke:#77756f;stroke-width:3}.module{fill:#fff;stroke:#aaa69d;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:20px;font-weight:bold;fill:#1b1b1a}.t{font-family:DocSvgSans,sans-serif;font-size:15px;fill:#333230}.s{font-family:DocSvgSans,sans-serif;font-size:13px;fill:#42413e}.line{stroke:#77756f;stroke-width:2.5;fill:none;marker-end:url(#a)}.dash{stroke:#aaa69d;stroke-width:2;fill:none;stroke-dasharray:7 6}</style></defs>
-<rect class="bg" width="900" height="580" rx="24"/><text x="40" y="48" class="h" font-size="25">Топология четырёх колёс · вид сверху</text><text x="40" y="74" class="s">Каждый двухканальный контроллер обслуживает пару колёс одной оси</text>
-<rect class="chassis" x="315" y="145" width="270" height="300" rx="40"/><rect x="359" y="236" width="182" height="115" rx="18" fill="#f6f5f2" stroke="#bbb8b0" stroke-width="2"/><text x="394" y="282" class="h">BULKA_v1</text><text x="380" y="312" class="s">бортовой компьютер</text>
-<rect class="wheel" x="250" y="160" width="48" height="94" rx="15"/><rect class="wheel" x="602" y="160" width="48" height="94" rx="15"/><rect class="wheel" x="250" y="336" width="48" height="94" rx="15"/><rect class="wheel" x="602" y="336" width="48" height="94" rx="15"/>
-<text x="244" y="145" class="h">FL</text><text x="608" y="145" class="h">FR</text><text x="244" y="454" class="h">RL</text><text x="608" y="454" class="h">RR</text>
-<rect class="module" x="62" y="164" width="160" height="90" rx="16"/><text x="85" y="198" class="h">FRONT · fw30</text><text x="85" y="226" class="t">Канал FL + FR</text>
-<rect class="module" x="62" y="338" width="160" height="90" rx="16"/><text x="85" y="372" class="h">REAR · fw30</text><text x="85" y="400" class="t">Канал RL + RR</text>
-<path class="line" d="M222 193H240"/><path class="dash" d="M222 224H233V290H252"/><path class="line" d="M222 367H240"/><path class="dash" d="M222 397H233V468H252"/>
-<path d="M450 115V89" stroke="#77756f" stroke-width="2.5" marker-end="url(#a)"/><text x="424" y="112" class="s">ПЕРЁД</text>
-<text x="705" y="206" class="h">На каждом колесе</text><text x="705" y="238" class="t">рулевой привод</text><text x="705" y="263" class="t">тяговый привод</text><text x="705" y="288" class="t">датчик нуля</text><text x="705" y="313" class="t">KY-040 (опция)</text>
-<text x="60" y="520" class="s">Подключение USB не определяет физическую сторону; направление колёс подтвердить при вывешенной раме.</text><text x="60" y="544" class="s">Программная адресация и реальная роль каждого кабеля проверяются отдельно.</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+<title id="title">Топология четырёх колёс и двух контроллеров</title>
+<desc id="desc">Вид сверху: FRONT Mega обслуживает FL и FR, REAR Mega обслуживает RL и RR. Физическую сторону и направление колёс проверяют на конкретном шасси.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55534e"/></marker>
+ <style>
+  .bg{fill:#f6f5f2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.chassis{fill:#e9e7e1;stroke:#96928a;stroke-width:3}.wheel{fill:#fff;stroke:#77756f;stroke-width:3}.soft{fill:#dedbd3;stroke:#89857d;stroke-width:2}
+  .h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}
+  .line{stroke:#55534e;stroke-width:2.4;fill:none;marker-end:url(#arrow)}.dash{stroke:#89857d;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect class="bg" width="1120" height="700" rx="22"/>
+<text x="40" y="43" class="h" font-size="25">Топология четырёх колёс · вид сверху</text>
+<text x="40" y="70" class="s">Каждый fw30-модуль управляет парой колёс одной оси; программная роль не определяет физическую сторону кабеля.</text>
+<text x="530" y="126" class="h" text-anchor="middle">ПЕРЕД</text>
+<path d="M530 134V155" stroke="#77756f" stroke-width="2" marker-end="url(#arrow)"/>
+
+<rect class="card" x="40" y="174" width="220" height="120" rx="15"/><text x="60" y="208" class="h">FRONT · fw30</text><text x="60" y="238" class="t">FL + FR</text><text x="60" y="266" class="s">передняя пара колёс</text>
+<rect class="card" x="40" y="372" width="220" height="120" rx="15"/><text x="60" y="406" class="h">REAR · fw30</text><text x="60" y="436" class="t">RL + RR</text><text x="60" y="464" class="s">задняя пара колёс</text>
+
+<rect class="chassis" x="360" y="170" width="400" height="340" rx="38"/>
+<rect class="card" x="430" y="290" width="260" height="100" rx="16"/>
+<text x="560" y="329" class="h" text-anchor="middle">BULKA_v1</text><text x="560" y="359" class="s" text-anchor="middle">вид сверху · корпус шасси</text>
+
+<rect class="wheel" x="280" y="210" width="68" height="92" rx="22"/><text x="314" y="201" class="h" text-anchor="middle">FL</text>
+<rect class="wheel" x="772" y="210" width="68" height="92" rx="22"/><text x="806" y="201" class="h" text-anchor="middle">FR</text>
+<rect class="wheel" x="280" y="380" width="68" height="92" rx="22"/><text x="314" y="493" class="h" text-anchor="middle">RL</text>
+<rect class="wheel" x="772" y="380" width="68" height="92" rx="22"/><text x="806" y="493" class="h" text-anchor="middle">RR</text>
+
+<!-- Карточки явно задают пары колёс; пунктир не имитирует физическую прокладку кабеля. -->
+<rect class="soft" x="870" y="174" width="210" height="320" rx="16"/>
+<image x="924" y="195" width="102" height="105" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/wheel_hub_motor.jpg"/>
+<text x="890" y="329" class="h">На колесе</text><text x="890" y="360" class="s">рулевой привод</text><text x="890" y="385" class="s">тяговый мотор</text><text x="890" y="410" class="s">оптический ноль</text><text x="890" y="435" class="s">KY-040 · опция</text><text x="890" y="470" class="tiny">пример мотор-колеса</text>
+
+<rect class="card" x="40" y="548" width="1040" height="100" rx="14"/>
+<text x="60" y="580" class="t" font-weight="bold">Перед подачей тяги</text>
+<text x="60" y="608" class="s">Подтвердить FL/FR/RL/RR маркировкой и проверкой на вывешенной платформе; USB-порт не доказывает физическое назначение.</text>
+<text x="60" y="632" class="tiny">Распределение модулей и сигнальные пары сверять с таблицей распиновки и текущей сборкой.</text>
 </svg>
