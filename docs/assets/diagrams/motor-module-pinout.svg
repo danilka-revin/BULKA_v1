@@ -19,5 +19,6 @@
 <text x="604" y="448" class="t">D20 / D26</text><text x="785" y="448" class="t">KY-040 · CLK / DT</text><line class="rule" x1="604" y1="462" x2="1056" y2="462"/>
 <text x="604" y="496" class="s">FRONT: FR · REAR: RR</text><text x="604" y="516" class="s">Направление DIR тяги зеркалируется.</text>
 <rect class="safe" x="40" y="550" width="1040" height="54" rx="14"/><text x="64" y="583" class="t">Питание и земли сверять с даташитом конкретной платы/драйвера; GPIO-схема не задаёт номиналы силовых предохранителей.</text>
-<text x="40" y="627" class="s">Источник: firmware/motor_dual_module/motor_dual_module.ino и docs/motor_modules_datasheet.md в Zapret.</text>
+
+<text x="40" y="627" class="s">Исходники в Zapret: firmware/motor_dual_module/motor_dual_module.ino и docs/motor_modules_datasheet.md.</text>
 </svg>

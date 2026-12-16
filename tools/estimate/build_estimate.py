@@ -450,7 +450,7 @@ def render_markdown(result: dict) -> str:
     add("")
     add(
         "1. **Состав.** Ведомость сформирована по проектным материалам и "
-        "сверена с текущей конфигурацией бортового ПО [Zapret](https://github.com/danilka-revin/Zapret). "
+        "содержит позиции, связанные с бортовым ПО [Zapret](https://github.com/danilka-revin/Zapret). "
         "В таблицах под названием каждой позиции указано, на что она опирается."
     )
     add(
