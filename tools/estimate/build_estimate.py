@@ -399,6 +399,11 @@ def render_markdown(result: dict) -> str:
     add("")
     add("## 1. ИТОГ")
     add("")
+    add(
+        "![Метод получения сметы: проектный состав, ценовые наблюдения, "
+        "расчёт и перепроверка перед закупкой](assets/diagrams/estimate-method.svg)"
+    )
+    add("")
     add("| Статья | Сумма, ₽ | Сумма, USD |")
     add("| :--- | ---: | ---: |")
     add(
