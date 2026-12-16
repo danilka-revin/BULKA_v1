@@ -2,6 +2,8 @@
 
 Установщик, сервисы рабочего приложения и инструкции по его запуску находятся в [danilka-revin/Zapret](https://github.com/danilka-revin/Zapret).
 
+![Порядок установки, запуска, проверки источников и безопасной остановки](assets/diagrams/launch-workflow.svg)
+
 ## 1. Установка на Ubuntu
 
 ```bash

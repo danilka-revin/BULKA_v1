@@ -287,7 +287,8 @@ def test_markdown_is_safe_for_github_and_pdf(result):
     text = be.OUT_MD.read_text(encoding="utf-8")
     assert "$" not in text, "знак доллара в Markdown включает формулы — пишите USD"
     assert "<img" not in text, "картинки в таблицах — только ![подпись](путь)"
-    assert text.count("![") == len(result["rows"])
+    assert text.count("![") == len(result["rows"]) + 1
+    assert "assets/diagrams/estimate-method.svg" in text
     for row in result["rows"]:
         assert f"| {row['id']} | ![" in text, row["id"]
     for section in result["sections"]:
