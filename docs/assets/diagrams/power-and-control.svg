@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+<title id="title">Схема питания и сигналов BULKA_v1</title><desc id="desc">Силовая шина от батареи и E-STOP к тяговым, рулевым драйверам и DC-DC, отдельно показаны USB-сигналы к контроллерам и датчикам.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77756f"/></marker><style>.bg{fill:#f6f5f2}.node{fill:#fff;stroke:#aaa69d;stroke-width:2}.power{fill:#e9e7e1;stroke:#8e8a82;stroke-width:2}.safe{fill:#dcd9d1;stroke:#77736b;stroke-width:2}.h{font:600 18px sans-serif;fill:#302f2c}.t{font:14px sans-serif;fill:#55534e}.s{font:12px sans-serif;fill:#69665f}.p{stroke:#77756f;stroke-width:3;fill:none;marker-end:url(#a)}.sig{stroke:#a7a39b;stroke-width:2.2;fill:none;stroke-dasharray:8 6;marker-end:url(#a)}</style></defs>
+<rect class="bg" width="1120" height="560" rx="24"/><text x="40" y="46" class="h" font-size="25">Питание приводов и сигнальные связи</text><text x="40" y="72" class="s">Силовая цепь (сплошная) отделена от сигналов USB/управления (пунктир)</text>
+<rect class="node" x="42" y="180" width="150" height="92" rx="16"/><text x="66" y="216" class="h">LiFePO₄</text><text x="66" y="243" class="t">12S · до 43,8 В</text>
+<rect class="safe" x="237" y="180" width="175" height="92" rx="16"/><text x="261" y="216" class="h">Защита питания</text><text x="261" y="243" class="t">Предохранитель</text><text x="261" y="261" class="s">E-STOP в силовой цепи</text>
+<path class="p" d="M192 226H228"/><path class="p" d="M412 226H465"/><path d="M465 128V370" stroke="#77756f" stroke-width="3" fill="none"/>
+<rect class="power" x="520" y="103" width="235" height="96" rx="16"/><text x="545" y="139" class="h">2 × тяговый драйвер</text><text x="545" y="166" class="t">ZS-Z11H · по два канала</text><text x="545" y="185" class="s">защищённое питание каждого</text>
+<rect class="power" x="520" y="248" width="235" height="96" rx="16"/><text x="545" y="284" class="h">4 × рулевой драйвер</text><text x="545" y="311" class="t">TB6600 · по одному на колесо</text><text x="545" y="330" class="s">защищённое питание каждого</text>
+<rect class="power" x="520" y="393" width="235" height="96" rx="16"/><text x="545" y="429" class="h">DC-DC логики</text><text x="545" y="456" class="t">Входной запас ≥ 60 В</text><text x="545" y="475" class="s">выходы по требованиям плат</text>
+<path class="p" d="M465 151H510"/><path class="p" d="M465 296H510"/><path class="p" d="M465 441H510"/>
+<rect class="node" x="842" y="160" width="235" height="116" rx="16"/><text x="867" y="197" class="h">Моторные модули</text><text x="867" y="226" class="t">FRONT · REAR · fw30</text><text x="867" y="251" class="s">Mega · оптика · KY-040</text>
+<rect class="node" x="842" y="342" width="235" height="116" rx="16"/><text x="867" y="379" class="h">Компьютер и датчики</text><text x="867" y="408" class="t">Ubuntu · сенсорная плата v5</text><text x="867" y="433" class="s">камеры · лидар · BMS</text>
+<path class="sig" d="M755 150H812V196H832"/><path class="sig" d="M755 296H802V230H832"/><path class="sig" d="M755 441H832"/>
+<text x="842" y="497" class="s">Точные токи, сечение проводов и предохранители</text><text x="842" y="515" class="s">рассчитать по установленным компонентам и даташитам.</text>
+<text x="42" y="529" class="s">Проверить общую землю, отсутствие конфликта источников 5 В, входные уровни и безопасное состояние при сбросе.</text>
+</svg>
