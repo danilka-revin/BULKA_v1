@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Функциональная схема силового питания BULKA_v1</title>
+<desc id="desc">Концептуальное распределение питания от батареи LiFePO₄ 12S3P: защита батареи и ветвей, силовые драйверы тяги, регулируемые 12 В для четырёх TB6600, вспомогательные 12 В и логические 5 В с 3,3 В для RFID. Наличие и коммутация BMS и аппаратного аварийного отключения требуют проверки. Напряжение силового питания TB6600 — 12 В, не 24 В.</desc>
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4058d6"/></marker>
+ <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e36c48"/></marker>
+ <style>
+  text{font-family:DocSvgSans,sans-serif;fill:#202633}.bg{fill:#f8f7f2}.ink{fill:#202633}.muted{fill:#687180}.blue{fill:#4058d6}.orange{fill:#d95f3e}.green{fill:#168876}.blueFill{fill:#e9ecfb}.orangeFill{fill:#fff0e9}.greenFill{fill:#e4f2ee}.white{fill:#fff}.box{fill:#fff;stroke:#c9cbd0;stroke-width:2}.main{fill:#202633;stroke:#202633;stroke-width:2}.topline{stroke:#4058d6;stroke-width:4;fill:none;marker-end:url(#arr)}.line{stroke:#4058d6;stroke-width:3;fill:none;marker-end:url(#arr)}.orangeLine{stroke:#e36c48;stroke-width:3;fill:none;marker-end:url(#arrOrange)}.thin{stroke:#d3d3ce;stroke-width:1.6}.dash{stroke:#9299a5;stroke-width:2;stroke-dasharray:8 7;fill:none}
+  .title{font-size:30px;font-weight:bold;letter-spacing:.5px}.sub{font-size:17px}.section{font-size:17px;font-weight:bold;letter-spacing:.5px}.h{font-size:18px;font-weight:bold}.t{font-size:15px}.s{font-size:13px}.tiny{font-size:12px}.tag{font-size:14px;font-weight:bold;letter-spacing:.6px}.callout{font-size:21px;font-weight:bold}
+ </style>
+</defs>
+<rect class="bg" width="1600" height="1120"/>
+<rect x="0" y="0" width="14" height="1120" class="blue"/>
+<text x="52" y="54" class="title">СИЛОВОЕ ПИТАНИЕ · BULKA_v1</text>
+<text x="54" y="84" class="sub muted">Функциональная схема распределения питания · проектная батарея LiFePO₄ 12S3P</text>
+<rect x="1047" y="28" width="495" height="62" rx="8" class="orangeFill" stroke="#e36c48" stroke-width="2"/>
+<text x="1294" y="67" text-anchor="middle" class="callout orange">TB6600: питание 12 В · не 24 В</text>
+
+<!-- SOURCE AND MAIN DISCONNECT -->
+<text x="52" y="133" class="section blue">ИСТОЧНИК И ОБЩАЯ ШИНА</text>
+<rect x="52" y="154" width="250" height="136" rx="7" class="box"/>
+<text x="75" y="185" class="h">АКБ LiFePO₄</text>
+<text x="75" y="214" class="t">12S3P · 36 элементов</text>
+<text x="75" y="240" class="t">38,4 В номинально</text>
+<text x="75" y="266" class="t orange">30–43,8 В рабочий диапазон</text>
+<path class="line" d="M303 222H334"/>
+<rect x="342" y="154" width="206" height="136" rx="7" class="box"/>
+<text x="445" y="185" text-anchor="middle" class="h">BMS · 12S</text>
+<text x="363" y="216" class="t">Балансировка</text><text x="363" y="241" class="t">и защита батареи</text><text x="363" y="268" class="s muted">наличие / рейтинг проверить</text>
+<path class="line" d="M549 222H580"/>
+<rect x="588" y="154" width="214" height="136" rx="7" class="box"/>
+<text x="695" y="185" text-anchor="middle" class="h">ГЛАВНАЯ ЗАЩИТА</text>
+<text x="610" y="216" class="t">DC-предохранитель</text><text x="610" y="241" class="t">по сечению провода</text><text x="610" y="268" class="s muted">и расчётному току</text>
+<path class="line" d="M803 222H834"/>
+<rect x="842" y="154" width="250" height="136" rx="7" class="orangeFill" stroke="#e36c48" stroke-width="2"/>
+<text x="967" y="185" text-anchor="middle" class="h orange">АВАРИЙНЫЙ ОСТАНОВ</text>
+<text x="865" y="216" class="t">предусмотреть DC-размыкатель</text><text x="865" y="241" class="t">с рейтингом для батареи</text><text x="865" y="268" class="s muted">наличие / место проверить</text>
+<path class="line" d="M1093 222H1124"/>
+<rect x="1132" y="154" width="410" height="136" rx="7" class="main"/>
+<text x="1337" y="190" text-anchor="middle" class="h white">РАСПРЕДЕЛИТЕЛЬ ПИТАНИЯ</text>
+<text x="1337" y="224" text-anchor="middle" class="t white">B+ / 0V · диапазон батареи 30–43,8 В</text>
+<text x="1337" y="258" text-anchor="middle" class="s" fill="#c4cdfa">От каждой ветви — своя защита по расчёту</text>
+
+<!-- BUS AND BRANCHES -->
+<path d="M1337 290V333H203M203 333H1397" stroke="#4058d6" stroke-width="4" fill="none"/>
+<path class="line" d="M203 333V374"/><path class="orangeLine" d="M601 333V374"/><path class="line" d="M999 333V374"/><path class="line" d="M1397 333V374"/>
+
+<!-- TRACTION BRANCH -->
+<rect x="52" y="382" width="350" height="482" rx="7" class="box"/>
+<rect x="52" y="382" width="350" height="51" rx="7" fill="#202633"/>
+<text x="76" y="414" class="section white">01 · ТЯГА · БАТАРЕЙНАЯ ШИНА</text>
+<text x="76" y="472" class="tag blue">30–43,8 В от АКБ*</text>
+<path class="line" d="M227 485V516"/>
+<rect x="76" y="524" width="302" height="90" rx="6" class="blueFill"/>
+<text x="227" y="558" text-anchor="middle" class="h">4 × ZS-Z11H</text>
+<text x="227" y="586" text-anchor="middle" class="s">драйверы тяговых BLDC-моторов</text>
+<path class="line" d="M227 615V646"/>
+<rect x="76" y="654" width="302" height="90" rx="6" class="box"/>
+<text x="227" y="689" text-anchor="middle" class="h">4 × BLDC мотор-колесо</text>
+<text x="227" y="718" text-anchor="middle" class="s">AOVO Pro · класс 36 В</text>
+<path d="M76 780H378" class="thin"/>
+<text x="76" y="808" class="s muted"><tspan x="76">* Проверить, что входной диапазон ZS-Z11H</tspan><tspan x="76" dy="20">допускает максимальные 43,8 В батареи.</tspan></text>
+
+<!-- STEPPER 12V BRANCH -->
+<rect x="450" y="382" width="350" height="482" rx="7" class="box"/>
+<rect x="450" y="382" width="350" height="51" rx="7" fill="#e36c48"/>
+<text x="474" y="414" class="section white">02 · РУЛЕВОЙ ПРИВОД · 12 В</text>
+<text x="474" y="472" class="tag orange">DC-DC · Vin(max) ≥60 В · Vout 12 В</text>
+<text x="474" y="497" class="s muted">проверить полный диапазон АКБ: 30–43,8 В</text>
+<path class="orangeLine" d="M625 505V529"/>
+<rect x="474" y="537" width="302" height="82" rx="6" class="orangeFill"/>
+<text x="625" y="570" text-anchor="middle" class="h orange">ШИНА +12 В · ОТДЕЛЬНАЯ ВЕТВЬ</text>
+<text x="625" y="596" text-anchor="middle" class="s">ток / мощность DC-DC подобрать по нагрузке</text>
+<path class="orangeLine" d="M625 620V646"/>
+<rect x="474" y="654" width="302" height="82" rx="6" class="box"/>
+<text x="625" y="687" text-anchor="middle" class="h">4 × TB6600 · VCC = 12 В</text>
+<text x="625" y="714" text-anchor="middle" class="s">ток фаз выставляется на драйвере</text>
+<path class="orangeLine" d="M625 737V762"/>
+<rect x="474" y="770" width="302" height="64" rx="6" class="orangeFill"/>
+<text x="625" y="798" text-anchor="middle" class="h">4 × NEMA 23</text>
+<text x="625" y="820" text-anchor="middle" class="s">обмотки A/B питаются с выходов TB6600</text>
+
+<!-- AUXILIARY 12V -->
+<rect x="848" y="382" width="350" height="482" rx="7" class="box"/>
+<rect x="848" y="382" width="350" height="51" rx="7" fill="#4058d6"/>
+<text x="872" y="414" class="section white">03 · ВСПОМОГАТЕЛЬНАЯ ВЕТВЬ</text>
+<text x="872" y="472" class="tag blue">DC-DC · батарея → стабилизированные 12 В</text>
+<path class="line" d="M1023 485V516"/>
+<rect x="872" y="524" width="302" height="90" rx="6" class="blueFill"/>
+<text x="1023" y="558" text-anchor="middle" class="h">МИНИ-ПК / ДИСПЛЕЙ</text>
+<text x="1023" y="586" text-anchor="middle" class="s">напряжение сверить с адаптером устройства</text>
+<rect x="872" y="634" width="302" height="86" rx="6" class="box"/>
+<text x="1023" y="668" text-anchor="middle" class="h">KINECT 360</text>
+<text x="1023" y="696" text-anchor="middle" class="s">12 В питание + USB данные</text>
+<rect x="872" y="740" width="302" height="88" rx="6" class="box"/>
+<text x="1023" y="773" text-anchor="middle" class="h">ФАРЫ / СТОП / ПОВОРОТЫ</text>
+<text x="1023" y="802" text-anchor="middle" class="s">напряжение нагрузки сверить по месту</text>
+
+<!-- 5V / 3V3 LOGIC -->
+<rect x="1246" y="382" width="296" height="482" rx="7" class="box"/>
+<rect x="1246" y="382" width="296" height="51" rx="7" fill="#168876"/>
+<text x="1267" y="414" class="section white">04 · ЛОГИКА · 5 В / 3,3 В</text>
+<text x="1267" y="472" class="tag green">DC-DC → отдельные ветви +5 В</text>
+<path d="M1394 485V514" stroke="#168876" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<rect x="1267" y="522" width="254" height="96" rx="6" class="greenFill"/>
+<text x="1394" y="555" text-anchor="middle" class="h">ЛОГИКА · 3 × MEGA</text>
+<text x="1394" y="581" text-anchor="middle" class="s">2 моторных модуля + сенсорная плата</text>
+<text x="1394" y="603" text-anchor="middle" class="s">USB-питание/хаб сверить по месту</text>
+<rect x="1267" y="635" width="254" height="82" rx="6" class="box"/>
+<text x="1394" y="668" text-anchor="middle" class="h">LED-ЛЕНТА · СЕРВО</text>
+<text x="1394" y="696" text-anchor="middle" class="s">внешние 5 В, не от вывода Mega</text>
+<path d="M1394 719V742" stroke="#168876" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<rect x="1267" y="750" width="254" height="78" rx="6" class="box"/>
+<text x="1394" y="783" text-anchor="middle" class="h">3,3 В → RC522</text>
+<text x="1394" y="810" text-anchor="middle" class="s">только 3,3 В на питание считывателя</text>
+
+<!-- FOOTNOTES -->
+<rect x="52" y="895" width="1490" height="155" rx="7" fill="#efeee8"/>
+<text x="78" y="930" class="section orange">ВАЖНЫЕ ОГРАНИЧЕНИЯ ПЕРЕД ПОДКЛЮЧЕНИЕМ</text>
+<text x="78" y="962" class="s"><tspan x="78">1. TB6600 получает регулируемые +12 В на силовые входы VCC/GND; на NEMA 23 идут выходы драйвера A±/B±. Не подавать 12 В напрямую на обмотки.</tspan><tspan x="78" dy="23">2. DC-DC, подключённый к 12S батарее напрямую, должен иметь рейтинг Vin(max) не менее 60 В и нижний порог не выше рабочего минимума батареи.</tspan><tspan x="78" dy="23">3. XL4015 на платах допускает до 36 В на входе: не подключать его прямо к батарее; подать уже пониженные 12 В или проверить альтернативный тракт.</tspan><tspan x="78" dy="23">4. Схема функциональная. Номиналы ветвевых предохранителей, сечение проводов, ток DC-DC и рейтинг E-STOP определить по фактическим нагрузкам и компонентам.</tspan></text>
+<text x="1540" y="1087" text-anchor="end" class="tiny muted">Концепция распределения · не монтажная схема</text>
+</svg>

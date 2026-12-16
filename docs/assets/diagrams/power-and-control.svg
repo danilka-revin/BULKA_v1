@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
 <title id="title">Питание приводов и сигнальные связи</title>
-<desc id="desc">Аккумулятор проходит через главную защиту и независимый E-STOP на силовую шину; от неё расходятся защищённые ветви к тяговым, рулевым драйверам и DC-DC логики. Фото компонентов справочные.</desc>
+<desc id="desc">Концептуальная схема батареи и распределения питания. В проекте предусмотрены главная защита и независимый E-STOP; их наличие, рейтинг и фактическая коммутация требуют проверки. Ветвь TB6600 содержит DC-DC на 12 В.</desc>
 <defs>
  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b4944"/></marker>
  <style>
@@ -21,7 +21,7 @@
 <image x="420" y="131" width="69" height="76" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/maxi_fuse.jpg"/>
 <image x="496" y="131" width="69" height="76" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/estop_switch.jpg"/>
 <text x="420" y="230" class="tiny">F1</text><text x="496" y="230" class="tiny">E-STOP</text>
-<text x="578" y="151" class="h">Защита</text><text x="578" y="179" class="t">F1 у источника</text><text x="578" y="204" class="s">физический разрыв</text><text x="578" y="230" class="s">силовой цепи</text>
+<text x="578" y="151" class="h">Защита</text><text x="578" y="179" class="t">F1 у источника</text><text x="578" y="204" class="s">предусмотреть разрыв</text><text x="578" y="230" class="s">наличие проверить</text>
 
 <rect class="soft" x="782" y="112" width="300" height="152" rx="15"/>
 <image x="800" y="137" width="82" height="82" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/xt90s.jpg"/>
@@ -30,7 +30,9 @@
 
 <!-- Distribution bus is placed in the blank gap above the three protected branches. -->
 <path class="bus" d="M932 264V316H198M198 316H922"/>
-<path class="line" d="M198 316V350"/><path class="line" d="M560 316V350"/><path class="line" d="M922 316V350"/>
+<path class="line" d="M198 316V350"/><path class="line" d="M560 316V323"/><path class="line" d="M560 349V359"/><path class="line" d="M922 316V350"/>
+<rect class="soft" x="476" y="323" width="168" height="26" rx="5"/>
+<text x="560" y="341" text-anchor="middle" class="tiny">DC-DC → 12 В для TB6600</text>
 
 <rect class="card" x="38" y="360" width="320" height="186" rx="15"/>
 <image x="54" y="390" width="92" height="102" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/bldc_driver.jpg"/>
@@ -38,10 +40,10 @@
 
 <rect class="card" x="400" y="360" width="320" height="186" rx="15"/>
 <image x="416" y="390" width="92" height="102" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/tb6600.jpg"/>
-<text x="522" y="397" class="h">Рулевые приводы</text><text x="522" y="426" class="t">4 × TB6600</text><text x="522" y="451" class="s">по одному на NEMA 23</text><text x="522" y="475" class="s">на FRONT и REAR</text><text x="522" y="510" class="tiny">защищённое ответвление</text>
+<text x="522" y="397" class="h">Рулевые приводы</text><text x="522" y="426" class="t">4 × TB6600</text><text x="522" y="451" class="s">по одному на NEMA 23</text><text x="522" y="475" class="s">VCC: 12 В, не от шины АКБ</text><text x="522" y="510" class="tiny">защищённое ответвление</text>
 
 <rect class="card" x="762" y="360" width="320" height="186" rx="15"/>
-<image x="778" y="390" width="92" height="102" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/dcdc_24v.jpg"/>
+<image x="778" y="390" width="92" height="102" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/dcdc_12v.jpg"/>
 <text x="884" y="397" class="h">DC-DC логики</text><text x="884" y="426" class="t">Mega · ПК · датчики</text><text x="884" y="451" class="s">входной запас ≥ 60 В</text><text x="884" y="475" class="s">выход по паспортам плат</text><text x="884" y="510" class="tiny">отдельные источники/ветви</text>
 
 <rect class="soft" x="38" y="578" width="1044" height="92" rx="14"/>
