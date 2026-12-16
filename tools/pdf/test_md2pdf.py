@@ -286,6 +286,25 @@ def test_project_svg_text_is_not_routed_to_helvetica(fonts):
     assert set(font_names) <= {"DocSvgSans", "DocSvgSans-Bold"}
 
 
+def test_svg_photo_references_resolve_inside_the_repository():
+    import xml.etree.ElementTree as ET
+
+    checked = 0
+    for diagram in (ROOT / "docs/assets").rglob("*.svg"):
+        root = ET.parse(diagram).getroot()
+        for element in root.iter():
+            if element.tag.rsplit("}", 1)[-1] != "image":
+                continue
+            href = element.attrib.get("href") or element.attrib.get(
+                "{http://www.w3.org/1999/xlink}href"
+            )
+            if not href or href.startswith("data:"):
+                continue
+            assert (diagram.parent / href).is_file(), f"{diagram}: missing {href}"
+            checked += 1
+    assert checked >= 1
+
+
 # --------------------------------------------------------------------------- #
 # Сборка целиком
 # --------------------------------------------------------------------------- #

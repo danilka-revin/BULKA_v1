@@ -29,6 +29,7 @@
 | [Топология колёс](docs/assets/diagrams/wheel-topology.svg) | Соответствие FL/FR/RL/RR двум моторным платам | [`ELECTRICAL_AND_PINOUTS.md`](docs/ELECTRICAL_AND_PINOUTS.md) |
 | [Распиновка моторного модуля](docs/assets/diagrams/motor-module-pinout.svg) | Сигнальные группы двух каналов fw30 | [`ELECTRICAL_AND_PINOUTS.md`](docs/ELECTRICAL_AND_PINOUTS.md) |
 | [Схема одного моторного узла](docs/assets/images/module_circuit.svg) | Mega, драйверы и обратная связь | [`ELECTRICAL_AND_PINOUTS.md`](docs/ELECTRICAL_AND_PINOUTS.md) |
+| [Аккумулятор LiFePO₄ 12S3P](docs/assets/diagrams/battery-pack-assembly.svg) | 36 ячеек, группы 3P/12S, BMS и защищённый интерфейс; без монтажных номиналов | [`ELECTRICAL_AND_PINOUTS.md`](docs/ELECTRICAL_AND_PINOUTS.md) |
 | [Питание и сигналы](docs/assets/diagrams/power-and-control.svg) | Функциональное разделение силовой и сигнальной цепи | [`ELECTRICAL_AND_PINOUTS.md`](docs/ELECTRICAL_AND_PINOUTS.md) |
 | [Кинематика 4WIS/4WID](docs/assets/images/kinematics_diagram.svg) | Идеализированные векторы колёс для переноса и вращения | [`TECHNICAL_SPECIFICATION.md`](docs/TECHNICAL_SPECIFICATION.md) |
 | [Механическая компоновка](docs/assets/images/pod_assembly.svg) | Функциональные элементы поворотно-тягового узла | [`TECHNICAL_SPECIFICATION.md`](docs/TECHNICAL_SPECIFICATION.md) |

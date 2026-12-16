@@ -1,15 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
-<title id="title">Последовательность безопасного допуска движения</title><desc id="desc">Блок-схема проверок свежести датчиков, подтверждения ролей, блокировок, оператора и физических мер до команды движения.</desc>
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77756f"/></marker><style>.bg{fill:#f6f5f2}.node{fill:#fff;stroke:#aaa69d;stroke-width:2}.stop{fill:#e5e2db;stroke:#858078;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#1b1b1a}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#333230}.s{font-family:DocSvgSans,sans-serif;font-size:13px;fill:#42413e}.ln{stroke:#77756f;stroke-width:2.5;fill:none;marker-end:url(#a)}</style></defs>
-<rect class="bg" width="1120" height="430" rx="24"/><text x="40" y="46" class="h" font-size="25">Условия допуска к команде движения</text><text x="40" y="72" class="s">Любая невалидная или устаревшая проверка → остановка и диагностика</text>
-<rect class="node" x="42" y="125" width="182" height="106" rx="16"/><text x="61" y="160" class="h">1 · Источники</text><text x="61" y="188" class="t">Телеметрия свежая</text><text x="61" y="210" class="t">/scan и кадры доступны</text>
-<rect class="node" x="267" y="125" width="182" height="106" rx="16"/><text x="286" y="160" class="h">2 · Роли</text><text x="286" y="188" class="t">FRONT = FL + FR</text><text x="286" y="210" class="t">REAR = RL + RR</text>
-<rect class="node" x="492" y="125" width="182" height="106" rx="16"/><text x="511" y="160" class="h">3 · Блокировки</text><text x="511" y="188" class="t">Ошибки проверены</text><text x="511" y="210" class="t">Команда разрешена ПО</text>
-<rect class="node" x="717" y="125" width="182" height="106" rx="16"/><text x="736" y="160" class="h">4 · Оператор</text><text x="736" y="188" class="t">Осмотр направления</text><text x="736" y="210" class="t">Режим подтверждён</text>
-<rect class="stop" x="942" y="125" width="140" height="106" rx="16"/><text x="961" y="160" class="h">Движение</text><text x="961" y="188" class="t">Минимальная</text><text x="961" y="210" class="t">команда</text>
-<path class="ln" d="M224 178H258"/><path class="ln" d="M449 178H483"/><path class="ln" d="M674 178H708"/><path class="ln" d="M899 178H933"/>
-<rect class="stop" x="74" y="291" width="304" height="88" rx="16"/><text x="98" y="326" class="h">При отказе связи / потере свежести</text><text x="98" y="353" class="t">Не продолжать движение · устранить причину</text>
-<rect class="stop" x="421" y="291" width="304" height="88" rx="16"/><text x="445" y="326" class="h">Software E-STOP</text><text x="445" y="353" class="t">Блокирует команды в приложении</text>
-<rect class="stop" x="768" y="291" width="304" height="88" rx="16"/><text x="792" y="326" class="h">Физический силовой E-STOP</text><text x="792" y="353" class="t">Независимо размыкает питание приводов</text>
-<path d="M130 231V275H226V283" stroke="#858078" stroke-width="2" fill="none" stroke-dasharray="7 6" marker-end="url(#a)"/><path d="M560 231V283" stroke="#858078" stroke-width="2" fill="none" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+<title id="title">Проверки перед командой движения и останов</title>
+<desc id="desc">Пять последовательных проверок: свежесть источников, роли портов, программные блокировки, подтверждение оператора и минимальная команда. При отказе программная команда блокируется; независимый силовой E-STOP показан отдельно.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55534e"/></marker>
+ <style>
+  .bg{fill:#f6f5f2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.stop{fill:#e5e2db;stroke:#858078;stroke-width:2}.warn{fill:#f1e9dd;stroke:#9c8264;stroke-width:2}
+  .h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}
+  .line{stroke:#55534e;stroke-width:2.4;fill:none;marker-end:url(#arrow)}.dash{stroke:#89857d;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect class="bg" width="1120" height="700" rx="22"/>
+<text x="40" y="43" class="h" font-size="25">Проверки перед командой движения</text>
+<text x="40" y="70" class="s">Не прошёл любой шаг — движение не допускается; диагностика и физическая остановка остаются отдельными мерами.</text>
+
+<rect class="card" x="38" y="120" width="194" height="166" rx="15"/><text x="56" y="153" class="h">1 · Источники</text><text x="56" y="190" class="t">serial свежий</text><text x="56" y="218" class="t">/scan валиден</text><text x="56" y="254" class="s">нет данных = отказ</text>
+<rect class="card" x="257" y="120" width="194" height="166" rx="15"/><text x="275" y="153" class="h">2 · Роли</text><text x="275" y="190" class="t">FRONT = FL/FR</text><text x="275" y="218" class="t">REAR = RL/RR</text><text x="275" y="254" class="s">порт проверен</text>
+<rect class="card" x="476" y="120" width="194" height="166" rx="15"/><text x="494" y="153" class="h">3 · Блокировки</text><text x="494" y="190" class="t">ошибок нет</text><text x="494" y="218" class="t">guard разрешил</text><text x="494" y="254" class="s">E-STOP учтён</text>
+<rect class="card" x="695" y="120" width="194" height="166" rx="15"/><text x="713" y="153" class="h">4 · Оператор</text><text x="713" y="190" class="t">режим подтверждён</text><text x="713" y="218" class="t">путь осмотрен</text><text x="713" y="254" class="s">команда осознанная</text>
+<rect class="stop" x="914" y="120" width="168" height="166" rx="15"/><text x="932" y="153" class="h">5 · Пробный</text><text x="932" y="178" class="h">импульс</text><text x="932" y="218" class="t">минимальная</text><text x="932" y="244" class="t">команда</text>
+<path class="line" d="M232 203H249"/><path class="line" d="M451 203H468"/><path class="line" d="M670 203H687"/><path class="line" d="M889 203H906"/>
+
+<rect class="warn" x="38" y="350" width="318" height="190" rx="16"/>
+<text x="58" y="385" class="h">Невалидно / просрочено</text><text x="58" y="420" class="t">Не выдавать новую команду.</text><text x="58" y="448" class="s">Сохранить причину отказа;</text><text x="58" y="472" class="s">показать оператору источник</text><text x="58" y="496" class="s">и время последнего кадра.</text>
+<path class="dash" d="M135 286V330H198V342"/>
+
+<rect class="stop" x="390" y="350" width="318" height="190" rx="16"/>
+<text x="412" y="385" class="h">Software E-STOP</text><text x="412" y="420" class="t">Блокирует выдачу движения</text><text x="412" y="448" class="s">на уровне приложения и сервера.</text><text x="412" y="480" class="tiny">Не разрывает силовую цепь;</text><text x="412" y="504" class="tiny">не заменяет аппаратный выключатель.</text>
+<path class="dash" d="M573 286V342"/>
+
+<rect class="stop" x="742" y="350" width="340" height="190" rx="16"/>
+<image x="760" y="386" width="92" height="105" preserveAspectRatio="xMidYMid meet" xlink:href="../estimate/estop_switch.jpg"/>
+<text x="868" y="386" class="h">Физический</text><text x="868" y="411" class="h">E-STOP</text><text x="868" y="449" class="s">независимо отключает</text><text x="868" y="474" class="s">питание приводов</text><text x="868" y="510" class="tiny">фото — пример выключателя</text>
+
+<rect class="card" x="38" y="590" width="1044" height="62" rx="13"/>
+<text x="58" y="617" class="t" font-weight="bold">Ни CRC, ни UI-статус, ни программный E-STOP не подтверждают фактическое размыкание питания.</text>
+<text x="58" y="640" class="s">Аппаратную цепь, направление приводов и безопасное состояние проверить отдельно на конкретной сборке.</text>
 </svg>

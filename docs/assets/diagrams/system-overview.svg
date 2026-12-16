@@ -8,9 +8,9 @@
 <path class="line" d="M300 183H390"/><path class="line" d="M300 343H390"/><path class="line2" d="M397 246H307"/><path class="line2" d="M397 309H307"/>
 <rect class="box" x="800" y="107" width="265" height="105" rx="16"/><text x="824" y="141" class="h">Модуль FRONT · fw30</text><text x="824" y="169" class="t">FL + FR · два канала</text><text x="824" y="193" class="small">USB · адресная телеметрия</text>
 <rect class="box" x="800" y="240" width="265" height="105" rx="16"/><text x="824" y="274" class="h">Модуль REAR · fw30</text><text x="824" y="302" class="t">RL + RR · два канала</text><text x="824" y="326" class="small">USB · адресная телеметрия</text>
-<rect class="box" x="800" y="373" width="265" height="105" rx="16"/><text x="824" y="407" class="h">Сенсорный модуль · v5</text><text x="824" y="435" class="t">Дверь · свет · замок · RFID</text><text x="824" y="459" class="small">IMU · барометр · USB</text>
+<rect class="box" x="800" y="373" width="265" height="105" rx="16"/><text x="824" y="407" class="h">Сенсоры · v5</text><text x="824" y="435" class="t">Дверь · свет · замок · RFID</text><text x="824" y="459" class="small">IMU · барометр · USB</text>
 <path class="line" d="M697 225H750V159H790"/><path class="line" d="M697 276H755V292H790"/><path class="line2" d="M697 329H750V426H790"/>
 <rect class="soft" x="397" y="444" width="300" height="120" rx="18"/><text x="426" y="478" class="h">Датчики среды</text><text x="426" y="506" class="t">Лидар → ROS 2 → /scan</text><text x="426" y="532" class="t">Камеры · Kinect · BMS</text><text x="426" y="552" class="small">Свежесть и назначение проверяются</text><path class="line2" d="M547 444V393"/><path class="line2" d="M697 500H750V426H790"/>
-<rect class="safe" x="800" y="510" width="265" height="70" rx="16"/><text x="824" y="541" class="h">Колёса и механика</text><text x="824" y="564" class="small">4 рулевых и тяговых канала</text><path class="line" d="M932 345V500"/>
+<rect class="safe" x="800" y="510" width="265" height="70" rx="16"/><text x="824" y="541" class="h">Колёса и механика</text><text x="824" y="564" class="small">4 рулевых и тяговых канала</text><path class="line" d="M1065 326H1092V495H932V502"/>
 <text x="55" y="598" class="small">Программные интерфейсы не заменяют независимый физический E-STOP.</text>
 </svg>

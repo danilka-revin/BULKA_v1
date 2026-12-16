@@ -1,16 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" role="img" aria-labelledby="title desc">
-<title id="title">Поток сериал-протоколов BULKA_v1</title><desc id="desc">Команды оператора через приложение идут по отдельным USB линиям к двум моторным модулям и сенсорной плате; телеметрия проверяется на роль, версию и CRC прежде чем обновить состояние.</desc>
-<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77756f"/></marker><style>.bg{fill:#f6f5f2}.box{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#aaa69d;stroke-width:2}.safe{fill:#dedbd3;stroke:#858078;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:17px;font-weight:bold;fill:#1b1b1a}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#333230}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#42413e}.cmd{stroke:#77756f;stroke-width:2.5;fill:none;marker-end:url(#arr)}.tel{stroke:#aaa69d;stroke-width:2.2;stroke-dasharray:8 6;fill:none;marker-end:url(#arr)}</style></defs>
-<rect class="bg" width="1120" height="500" rx="24"/><text x="40" y="44" class="h" font-size="24">Серийный обмен: команда → контроллер → проверенная телеметрия</text><text x="40" y="69" class="s">Отдельный USB-порт на каждый модуль · 115200 8N1 · ASCII-строки с LF · CRC-16/Modbus</text>
-<rect class="box" x="44" y="132" width="220" height="125" rx="16"/><text x="68" y="169" class="h">Приложение Zapret</text><text x="68" y="197" class="t">роль и версия порта</text><text x="68" y="221" class="t">команды с сервера</text><text x="68" y="243" class="s">оператор · авторизация</text>
-<rect class="soft" x="370" y="100" width="280" height="105" rx="16"/><text x="394" y="136" class="h">USB FRONT · fw30</text><text x="394" y="164" class="t">FL + FR · кадры @F / @TLM</text><text x="394" y="188" class="s">команды адресуются по роли</text>
-<rect class="soft" x="370" y="230" width="280" height="105" rx="16"/><text x="394" y="266" class="h">USB REAR · fw30</text><text x="394" y="294" class="t">RL + RR · кадры @F / @TLM</text><text x="394" y="318" class="s">команды адресуются по роли</text>
-<rect class="soft" x="370" y="360" width="280" height="105" rx="16"/><text x="394" y="396" class="h">USB SENSORS · протокол 5</text><text x="394" y="424" class="t">@S · @ACK · @CARDINFO · события</text><text x="394" y="448" class="s">отдельно от управления тягой</text>
-<path class="cmd" d="M264 164H357"/><path class="cmd" d="M264 194H336V282H357"/><path class="cmd" d="M264 224H320V412H357"/>
-<path class="tel" d="M370 128H280V270H264"/><path class="tel" d="M370 258H300V284H264"/><path class="tel" d="M370 388H320V298H264"/>
-<rect class="box" x="748" y="148" width="315" height="150" rx="18"/><text x="775" y="184" class="h">Проверка кадра в приложении</text><text x="775" y="214" class="t">1 · семейство / версия / роль</text><text x="775" y="239" class="t">2 · длина / типы / диапазоны</text><text x="775" y="264" class="t">3 · CRC / последовательность / свежесть</text><text x="775" y="286" class="s">валидный кадр обновляет источник</text>
-<path class="tel" d="M650 152H710V187H738"/><path class="tel" d="M650 282H720V228H738"/><path class="tel" d="M650 412H700V270H738"/>
-<rect class="safe" x="748" y="344" width="315" height="96" rx="16"/><text x="775" y="380" class="h">Невалидный / устаревший</text><text x="775" y="409" class="t">Источник остаётся неизвестным</text><text x="775" y="429" class="s">CRC не доказывает подлинность или безопасность</text>
-<path class="tel" d="M905 298V334"/>
-<text x="44" y="482" class="s">Пунктир — телеметрия; сплошная линия — команды. Отдельный физический E-STOP не является частью USB-протокола.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+<title id="title">Поток команд и телеметрии по USB</title>
+<desc id="desc">Три независимых USB-канала связывают приложение Zapret с FRONT fw30, REAR fw30 и сенсорной платой протокола 5. Ответные кадры проверяются по версии, роли, длине, диапазонам, CRC и свежести.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55534e"/></marker>
+ <style>
+  .bg{fill:#f6f5f2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#96928a;stroke-width:2}.warn{fill:#dedbd3;stroke:#89857d;stroke-width:2}
+  .h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}
+  .cmd{stroke:#55534e;stroke-width:2.4;fill:none;marker-end:url(#arrow)}.ret{stroke:#89857d;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect class="bg" width="1120" height="720" rx="22"/>
+<text x="40" y="43" class="h" font-size="25">Серийный обмен · три независимых USB-порта</text>
+<text x="40" y="70" class="s">Команда адресуется назначенному модулю; ответ принимается только после валидации кадра.</text>
+
+<rect class="soft" x="38" y="126" width="250" height="480" rx="16"/>
+<text x="58" y="163" class="h">Приложение Zapret</text><text x="58" y="192" class="s">каждый порт имеет свою роль</text>
+<text x="58" y="238" class="t">USB 1 · FRONT</text><text x="58" y="263" class="tiny">FL + FR</text>
+<text x="58" y="402" class="t">USB 2 · REAR</text><text x="58" y="427" class="tiny">RL + RR</text>
+<text x="58" y="566" class="t">USB 3 · SENSORS</text><text x="58" y="591" class="tiny">отдельная плата</text>
+
+<rect class="card" x="390" y="132" width="300" height="126" rx="15"/>
+<text x="410" y="166" class="h">FRONT · fw30</text><text x="410" y="197" class="t">FL + FR · моторные каналы</text><text x="410" y="226" class="s">@F / @TLM · адрес FRONT</text>
+<rect class="card" x="390" y="307" width="300" height="126" rx="15"/>
+<text x="410" y="341" class="h">REAR · fw30</text><text x="410" y="372" class="t">RL + RR · моторные каналы</text><text x="410" y="401" class="s">@F / @TLM · адрес REAR</text>
+<rect class="card" x="390" y="482" width="300" height="126" rx="15"/>
+<text x="410" y="516" class="h">SENSORS · протокол 5</text><text x="410" y="547" class="t">дверь · свет · RFID · IMU</text><text x="410" y="576" class="s">@S / @ACK / @CARDINFO</text>
+
+<path class="cmd" d="M288 196H380"/><text x="304" y="185" class="tiny">команда</text>
+<path class="cmd" d="M288 371H380"/><text x="304" y="360" class="tiny">команда</text>
+<path class="cmd" d="M288 546H380"/><text x="304" y="535" class="tiny">команда</text>
+
+<rect class="warn" x="780" y="126" width="302" height="480" rx="16"/>
+<text x="800" y="163" class="h">Проверка ответного кадра</text>
+<text x="800" y="218" class="t">1 · семейство, версия, роль</text><text x="800" y="245" class="s">соответствуют порту</text>
+<path d="M800 267H1062" stroke="#b7b3aa" stroke-width="1.4"/>
+<text x="800" y="302" class="t">2 · число полей и типы</text><text x="800" y="329" class="s">значения в допустимых пределах</text>
+<path d="M800 351H1062" stroke="#b7b3aa" stroke-width="1.4"/>
+<text x="800" y="386" class="t">3 · CRC, порядок, свежесть</text><text x="800" y="413" class="s">невалидное состояние не обновляется</text>
+<path d="M800 435H1062" stroke="#b7b3aa" stroke-width="1.4"/>
+<text x="800" y="472" class="t">Отказ кадра</text><text x="800" y="499" class="s">источник остаётся неизвестным</text><text x="800" y="526" class="s">старые данные не разрешают движение</text>
+<text x="800" y="574" class="tiny">CRC не подтверждает подлинность платы.</text>
+
+<path class="ret" d="M690 195H770"/><path class="ret" d="M690 370H770"/><path class="ret" d="M690 545H770"/>
+<text x="40" y="650" class="s">Сплошная стрелка — команда. Пунктир — ответный кадр после приёма; физический E-STOP не является частью USB-протокола.</text>
+<text x="40" y="678" class="tiny">Обновление статуса разрешено только после проверки CRC, роли, версии и времени получения.</text>
 </svg>

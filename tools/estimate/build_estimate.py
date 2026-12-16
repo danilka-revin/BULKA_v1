@@ -517,6 +517,12 @@ def render_markdown(result: dict) -> str:
         add(f"### 4.{section['number']}. {section['title']}")
         add("")
         add(section["lead"])
+        if section["id"] == "power":
+            add(
+                "Схема состава батареи: [`battery-pack-assembly.svg`](assets/diagrams/"
+                "battery-pack-assembly.svg); условия подключения и ограничения — в "
+                "[`ELECTRICAL_AND_PINOUTS.md`](ELECTRICAL_AND_PINOUTS.md)."
+            )
         add("")
         add("| № | Фото | Наименование и параметры | Кол-во | Цена, ₽ | Сумма, ₽ | Сумма, USD | Откуда цена |")
         add("| :---: | :---: | :--- | :---: | ---: | ---: | ---: | :--- |")

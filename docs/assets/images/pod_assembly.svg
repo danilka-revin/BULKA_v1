@@ -1,17 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="title desc">
-<title id="title">Функциональная компоновка поворотно-тягового модуля</title><desc id="desc">Схема состава одного модуля: NEMA23 через зубчатую передачу поворачивает опору, ступица соединяет раму и вилку, вилка несёт мотор-колесо.</desc>
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77756f"/></marker><style>.bg{fill:#f6f5f2}.box{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#aaa69d;stroke-width:2}.safe{fill:#dedbd3;stroke:#858078;stroke-width:2}.h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#1b1b1a}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#333230}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#42413e}.line{stroke:#77756f;stroke-width:2.5;fill:none;marker-end:url(#a)}.axis{stroke:#aaa69d;stroke-width:2;stroke-dasharray:6 5}</style></defs>
-<rect class="bg" width="1040" height="620" rx="24"/><text x="40" y="43" class="h" font-size="24">Поворотно-тяговый узел · функциональная компоновка</text><text x="40" y="69" class="s">Схема по составу проекта; геометрия крепления и прочность подтверждаются рабочими чертежами и расчётом.</text>
-<rect class="safe" x="60" y="128" width="300" height="78" rx="15"/><text x="88" y="163" class="h">NEMA 23 · руление</text><text x="88" y="189" class="t">TB6600 · шаги/направление</text>
-<rect class="soft" x="420" y="128" width="245" height="78" rx="15"/><text x="447" y="163" class="h">Ремень GT2</text><text x="447" y="189" class="t">передача к поворотной опоре</text>
-<rect class="box" x="735" y="128" width="245" height="78" rx="15"/><text x="762" y="163" class="h">Шкив / опора</text><text x="762" y="189" class="t">угол задаёт рулевой привод</text>
-<path class="line" d="M360 167H410"/><path class="line" d="M665 167H725"/>
-<line class="axis" x1="520" y1="230" x2="520" y2="533"/><text x="536" y="252" class="s">ось поворота</text>
-<rect class="soft" x="350" y="266" width="340" height="74" rx="14"/><text x="385" y="300" class="h">Несущая рама / опорный узел</text><text x="385" y="324" class="s">механические размеры сверять по чертежу</text>
-<rect class="box" x="390" y="365" width="260" height="74" rx="14"/><text x="425" y="399" class="h">Ступичный подшипник</text><text x="425" y="423" class="s">поворотная опора вилки</text>
-<rect class="soft" x="350" y="464" width="340" height="62" rx="14"/><text x="385" y="502" class="h">Вилка и ось тягового колеса</text>
-<ellipse cx="520" cy="566" rx="124" ry="30" fill="#fff" stroke="#77756f" stroke-width="3"/><ellipse cx="520" cy="566" rx="75" ry="17" fill="#e9e7e1" stroke="#aaa69d" stroke-width="2"/><text x="520" y="571" text-anchor="middle" class="s">BLDC · ZS-Z11H</text>
-<path class="line" d="M520 341V355"/><path class="line" d="M520 440V454"/><path class="line" d="M520 527V535"/>
-<rect class="safe" x="755" y="274" width="225" height="238" rx="16"/><text x="779" y="313" class="h">Контрольные сигналы</text><text x="779" y="347" class="t">Оптический ноль</text><text x="779" y="376" class="t">KY-040 · опционально</text><text x="779" y="405" class="t">BLDC · DIR / BRAKE</text><text x="779" y="434" class="t">Таховыход SC</text><text x="779" y="476" class="s">Mega fw30 · адрес колеса</text>
-<path class="line" d="M690 495H745"/><text x="40" y="600" class="s">Механическая иллюстрация не задаёт сварные швы, класс материалов, несущую способность или нагрузочный допуск.</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+<title id="title">Механика одного поворотно-тягового узла</title>
+<desc id="desc">Отдельно показаны рулевая кинематическая цепь из NEMA23, ремня GT2 и поворотной опоры, а также тяговое мотор-колесо BLDC. Фотографии типовые; размеры и соединения сверяются с рабочими чертежами.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55534e"/></marker>
+ <style>
+  .bg{fill:#f6f5f2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#96928a;stroke-width:2}.traction{fill:#dedbd3;stroke:#89857d;stroke-width:2}
+  .h{font-family:DocSvgSans,sans-serif;font-size:18px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}
+  .line{stroke:#55534e;stroke-width:2.8;fill:none;marker-end:url(#arrow)}.sep{stroke:#aaa69d;stroke-width:1.5;stroke-dasharray:6 5}
+ </style>
+</defs>
+<rect class="bg" width="1120" height="760" rx="22"/>
+<text x="40" y="43" class="h" font-size="25">Поворотно-тяговый узел · что за что отвечает</text>
+<text x="40" y="70" class="s">Схема разносит руление и тягу; фотографии иллюстрируют тип компонентов и не заменяют чертёж сборки.</text>
+<text x="40" y="112" class="h">Рулевой привод · цепочка поворота</text>
+
+<rect class="card" x="38" y="132" width="248" height="310" rx="16"/>
+<image x="78" y="153" width="168" height="155" preserveAspectRatio="xMidYMid meet" xlink:href="nema23_motor.jpg"/>
+<text x="58" y="340" class="h">NEMA 23</text><text x="58" y="368" class="t">шаговый мотор</text><text x="58" y="397" class="s">управление через TB6600</text><text x="58" y="422" class="tiny">задаёт угол поворота</text>
+
+<rect class="card" x="310" y="132" width="248" height="310" rx="16"/>
+<image x="350" y="153" width="168" height="155" preserveAspectRatio="xMidYMid meet" xlink:href="belt_reduction_drive.png"/>
+<text x="330" y="340" class="h">Передача GT2</text><text x="330" y="368" class="t">ремень и шкивы</text><text x="330" y="397" class="s">передаёт вращение</text><text x="330" y="422" class="tiny">передаточное отношение — по проекту</text>
+
+<rect class="card" x="582" y="132" width="248" height="310" rx="16"/>
+<image x="622" y="153" width="168" height="155" preserveAspectRatio="xMidYMid meet" xlink:href="subaru_hub_bearing.jpg"/>
+<text x="602" y="340" class="h">Опора / ступица</text><text x="602" y="368" class="t">поворотный узел</text><text x="602" y="397" class="s">связывает раму и вилку</text><text x="602" y="422" class="tiny">нагрузки сверить расчётом</text>
+
+<path class="line" d="M286 286H300"/><path class="line" d="M558 286H572"/>
+
+<rect class="traction" x="854" y="132" width="228" height="310" rx="16"/>
+<image x="884" y="153" width="168" height="155" preserveAspectRatio="xMidYMid meet" xlink:href="scooter_hub_motor.jpg"/>
+<text x="874" y="340" class="h">Тяга · отдельно</text><text x="874" y="368" class="t">BLDC мотор-колесо</text><text x="874" y="397" class="s">драйвер ZS-Z11H</text><text x="874" y="422" class="tiny">не часть ремённого привода</text>
+
+<path class="sep" d="M842 132V442"/>
+<rect class="soft" x="38" y="480" width="508" height="142" rx="16"/>
+<text x="60" y="512" class="h">Поворот колеса</text><text x="60" y="542" class="t">NEMA 23 → ремень GT2 → поворотная опора → вилка</text><text x="60" y="574" class="s">Оптический датчик задаёт ноль; KY-040 — опциональная обратная связь.</text><text x="60" y="601" class="tiny">Размеры, натяжение ремня и крепёж — по чертежу узла.</text>
+
+<rect class="soft" x="574" y="480" width="508" height="142" rx="16"/>
+<text x="596" y="512" class="h">Тяговое вращение</text><text x="596" y="542" class="t">ZS-Z11H → BLDC-мотор-колесо</text><text x="596" y="571" class="s">Отдельный силовой канал.</text><text x="596" y="591" class="s">Рулевой привод задаёт угол колеса.</text><text x="596" y="612" class="tiny">Момент, крепление и нагрузку схема не подтверждает.</text>
+
+<rect class="card" x="38" y="652" width="1044" height="66" rx="14"/>
+<text x="58" y="681" class="s">Фото — наглядные примеры узлов; конкретные модели и сопряжения подтверждаются закупкой, рабочими чертежами и проверкой конструкции.</text>
+<text x="58" y="702" class="tiny">Никакая фотография не задаёт размеры, марку материала или допустимую нагрузку.</text>
 </svg>
