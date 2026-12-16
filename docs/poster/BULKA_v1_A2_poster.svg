@@ -60,7 +60,8 @@
 <path class="line" d="M164 852C137 889 144 919 177 928"/><path class="line" d="M638 852C663 889 657 919 625 928"/>
 <text x="115" y="781" class="small">FL</text><text x="665" y="781" class="small">FR</text><text x="115" y="878" class="small">RL</text><text x="665" y="878" class="small">RR</text>
 <path class="dash" d="M155 962H650"/>
-<text x="78" y="976" class="tiny muted">Рис. 2 · функциональная схема платформы, вид сверху; не монтажный чертёж.</text>
+<text x="78" y="954" class="small">Проектные габариты: ≈750 × 600 × 400 мм · база ≈500 мм · колея ≈380 мм</text>
+<text x="78" y="980" class="tiny muted">Рис. 2 · схема условная; размеры сверить по CAD и натурному замеру.</text>
 
 <!-- STATUS -->
 <rect x="782" y="547" width="370" height="457" rx="22" class="navy"/>
@@ -81,22 +82,45 @@
 <rect x="604" y="1032" width="258" height="126" rx="18" class="card"/>
 <text x="632" y="1085" class="stat mint">4WID</text><text x="632" y="1120" class="statlabel">ИНДИВИДУАЛЬНАЯ</text><text x="632" y="1142" class="statlabel">ТЯГА</text>
 <rect x="882" y="1032" width="270" height="126" rx="18" class="soft"/>
-<text x="908" y="1072" class="label muted">ПРОЕКТНОЕ ПИТАНИЕ</text><text x="908" y="1107" class="cardh">LiFePO4 12S3P</text><text x="908" y="1135" class="small muted">параметр проекта</text>
+<text x="908" y="1072" class="label muted">ПРОЕКТНАЯ АКБ</text><text x="908" y="1107" class="cardh">LiFePO4 12S3P</text><text x="908" y="1135" class="tiny muted">36 ячеек · 18 А·ч · ≈691 Вт·ч</text><text x="908" y="1152" class="tiny muted">38,4 В ном. · до 43,8 В · расчёт</text>
 
-<!-- METHODS AND TASKS -->
+<!-- CONTROL ARCHITECTURE + WHEEL MODULE -->
 <rect x="48" y="1182" width="536" height="260" rx="20" class="card"/>
-<text x="78" y="1222" class="section">МЕТОДЫ И ИНСТРУМЕНТЫ</text>
-<circle cx="84" cy="1260" r="5" class="teal"/><text x="104" y="1267" class="body">Компоновка узлов и схемы (CAD).</text>
-<circle cx="84" cy="1303" r="5" class="teal"/><text x="104" y="1310" class="body">Интеграция контроллеров и датчиков.</text>
-<circle cx="84" cy="1346" r="5" class="teal"/><text x="104" y="1353" class="body">Проверка движения с дистанционного пульта.</text>
-<circle cx="84" cy="1389" r="5" class="teal"/><text x="104" y="1396" class="body">Оценка рисков перед автономными тестами.</text>
+<text x="78" y="1222" class="section">КАНАЛЫ УПРАВЛЕНИЯ</text>
+<rect x="76" y="1243" width="132" height="148" rx="14" class="soft"/>
+<text x="142" y="1278" text-anchor="middle" class="tiny" font-weight="bold">БОРТОВОЙ ПК</text>
+<text x="142" y="1310" text-anchor="middle" class="small">Ubuntu</text>
+<text x="142" y="1338" text-anchor="middle" class="small">Zapret</text>
+<text x="142" y="1366" text-anchor="middle" class="tiny muted">USB / ROS 2</text>
+<rect x="248" y="1244" width="310" height="43" rx="11" class="component"/>
+<text x="263" y="1272" class="small">FRONT · Mega 2560 · fw30 → FL + FR</text>
+<rect x="248" y="1302" width="310" height="43" rx="11" class="component"/>
+<text x="263" y="1330" class="small">REAR · Mega 2560 · fw30 → RL + RR</text>
+<rect x="248" y="1360" width="310" height="43" rx="11" class="component"/>
+<text x="263" y="1388" class="small">Sensor Mega · v5 · D42 / RFID / IMU</text>
+<path class="darkline" d="M208 1265H240"/><path class="darkline" d="M208 1323H240"/><path class="darkline" d="M208 1381H240"/>
+<text x="78" y="1424" class="tiny muted">Платы: USB · пульт 8080 · киоск 8090 · лидар: ROS 2 /scan</text>
 
 <rect x="604" y="1182" width="548" height="260" rx="20" class="card"/>
-<text x="634" y="1222" class="section">ЗАДАЧИ ПРОЕКТА</text>
-<text x="636" y="1265" class="body"><tspan class="mint" font-weight="bold">01</tspan><tspan dx="12">Связать руление и тягу четырёх колёс.</tspan></text>
-<text x="636" y="1310" class="body"><tspan class="mint" font-weight="bold">02</tspan><tspan dx="12">Объединить механику, питание и управление.</tspan></text>
-<text x="636" y="1355" class="body"><tspan class="mint" font-weight="bold">03</tspan><tspan dx="12">Проверить ручной режим и его ограничения.</tspan></text>
-<text x="636" y="1400" class="body"><tspan class="mint" font-weight="bold">04</tspan><tspan dx="12">Планировать безопасную проверку автономии.</tspan></text>
+<text x="634" y="1222" class="section">ОДИН КОЛЁСНЫЙ МОДУЛЬ</text>
+<rect x="1049" y="1192" width="75" height="35" rx="17" fill="#d5f3ee" stroke="#18b6a4" stroke-width="2"/>
+<text x="1087" y="1216" text-anchor="middle" class="small" font-weight="bold">×4</text>
+<text x="634" y="1250" class="label muted">РУЛЕНИЕ · ПРОЕКТНАЯ КОМПОНОВКА</text>
+<rect x="628" y="1260" width="104" height="43" rx="10" class="soft"/><text x="680" y="1287" text-anchor="middle" class="small">NEMA 23</text>
+<path class="darkline" d="M733 1281H747"/>
+<rect x="752" y="1260" width="104" height="43" rx="10" class="soft"/><text x="804" y="1287" text-anchor="middle" class="small">TB6600</text>
+<path class="darkline" d="M857 1281H870"/>
+<rect x="875" y="1260" width="131" height="43" rx="10" class="soft"/><text x="940" y="1287" text-anchor="middle" class="small">GT2 · 20:150</text>
+<path class="darkline" d="M1007 1281H1020"/>
+<rect x="1025" y="1260" width="102" height="43" rx="10" class="soft"/><text x="1076" y="1287" text-anchor="middle" class="small">угол колеса</text>
+<text x="634" y="1325" class="tiny muted">Передаточное отношение по зубьям: 150 / 20 = 7,5:1 · проектное</text>
+<text x="634" y="1351" class="label muted">ТЯГА · КАНАЛ fw30</text>
+<rect x="628" y="1360" width="158" height="43" rx="10" class="soft"/><text x="707" y="1387" text-anchor="middle" class="small">P / DIR / BRAKE</text>
+<path class="darkline" d="M787 1381H807"/>
+<rect x="812" y="1360" width="126" height="43" rx="10" class="soft"/><text x="875" y="1387" text-anchor="middle" class="small">ZS-Z11H</text>
+<path class="darkline" d="M939 1381H960"/>
+<rect x="965" y="1360" width="162" height="43" rx="10" class="soft"/><text x="1046" y="1387" text-anchor="middle" class="small">BLDC-колесо</text>
+<text x="634" y="1424" class="tiny muted">×4 на платформе · состав и номиналы сверить с фактической сборкой.</text>
 
 <!-- CONCLUSION -->
 <rect x="48" y="1465" width="1104" height="155" rx="22" class="soft"/>
