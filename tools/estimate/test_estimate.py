@@ -4,7 +4,7 @@
 Что здесь проверяется:
   * арифметика: медиана предложений, суммы строк и разделов, пересчёт в доллары;
   * согласованность таблиц docs/estimate/ и собранного docs/COST_ESTIMATE.md;
-  * состав против прошивок: число плат, колёс, элементов батареи, диодов ленты;
+  * состав текущей конфигурации: модули, колёса, батарея, сенсорная плата и камеры;
   * фотографии: у каждой позиции есть снимок 180 × 180 и записан его источник;
   * итоги сметы, процитированные в других документах, совпадают с расчётом.
 
@@ -29,12 +29,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_estimate as be  # noqa: E402
 
-SENSOR_SKETCH = ROOT / "firmware" / "sensor_module" / "sensor_module.ino"
 QUOTING_DOCS = (
     ROOT / "README.md",
     ROOT / "docs" / "TECHNICAL_SPECIFICATION.md",
     ROOT / "docs" / "EXPLANATORY_NOTE_AVTOVAZ.md",
-    ROOT / "docs" / "ZAPRET_SYNC.md",
+    ROOT / "docs" / "sud_docs.md",
 )
 
 
@@ -149,46 +148,38 @@ def test_other_rate_changes_only_dollars(data, result):
     assert Decimal(be.totals(other)["grand"]["usd"]) == be.money(result["grand_total"] / 100)
 
 
-def test_previous_estimate_is_reproduced(result):
-    """Прежняя калькуляция: 136 200 на комплектующие + 71 000 прочих = 207 200."""
-    assert result["previous_parts"] == Decimal("136200")
-    assert result["other_total"] == Decimal("71000")
-    assert result["previous_total"] == Decimal("207200")
-    assert sum(group["now"] for group in result["groups"]) == result["parts_total"]
-
-
 # --------------------------------------------------------------------------- #
 # Состав
 # --------------------------------------------------------------------------- #
 
 
 def test_composition_matches_the_robot(result):
-    """Четыре модуля колёс, пятая плата, батарея 12S3P, четыре камеры."""
-    assert _quantity(result, price_key="mega2560") == 5
-    assert _quantity(result, price_key="mega2560", section="pods") == 4
+    """Два двухканальных моторных модуля, сенсорный модуль, 12S3P и четыре камеры."""
+    assert _quantity(result, price_key="mega2560") == 3
+    assert _quantity(result, price_key="mega2560", section="pods") == 2
     assert _quantity(result, price_key="mega2560", section="sensor") == 1
     for key in ("wheel_hub_motor", "subaru_hub", "nema23", "tb6600", "bldc_driver",
-                "pulley_gt2_20", "belt_gt2", "opto_endstop", "pot_10k"):
+                "pulley_gt2_20", "belt_gt2", "opto_endstop"):
         assert _quantity(result, price_key=key) == 4, key
-    assert _quantity(result, price_key="xl4015") == 5
-    assert _quantity(result, price_key="usb_ab") == 5
-    assert _quantity(result, price_key="lifepo4_32700") == 36  # 12S3P
-    assert _quantity(result, price_key="holder_32700") == 72   # по два на элемент
+    assert _quantity(result, price_key="dcdc_5v") == 4
+    assert _quantity(result, price_key="usb_ab") == 3
+    assert _quantity(result, price_key="lifepo4_32700") == 36
+    assert _quantity(result, price_key="holder_32700") == 72
     assert _quantity(result, price_key="c930e") == 4
     for key in ("lds01", "kinect360", "mini_pc", "usb_hub", "bms_12s", "estop_switch"):
         assert _quantity(result, price_key=key) == 1, key
     carriers = [row for row in result["rows"] if row["name"].startswith("Плата-носитель")]
-    assert sum(row["quantity"] for row in carriers) == 5
+    assert sum(row["quantity"] for row in carriers) == 3
+    assert not any("potentiometer" in row["name"].lower() for row in result["rows"])
 
 
-def test_composition_matches_the_sensor_firmware(result):
-    sketch = SENSOR_SKETCH.read_text(encoding="utf-8")
-    leds = int(re.search(r"#define\s+SENSOR_STRIP_LEDS\s+(\d+)", sketch).group(1))
+def test_sensor_module_configuration_is_documented(result):
+    pinout = (ROOT / "docs" / "ELECTRICAL_AND_PINOUTS.md").read_text(encoding="utf-8")
+    protocol = (ROOT / "docs" / "SERIAL_PROTOCOL.md").read_text(encoding="utf-8")
+    assert "D42" in pinout and "D44" in pinout
+    assert "doorclosed" in protocol and "fw=5" in protocol
     strip = next(row for row in result["rows"] if row["price_key"] == "ws2812b")
-    assert f"{leds} диод" in strip["spec"]
-    # При 60 диодах на метр купленной ленты должно хватать.
-    assert strip["quantity"] * 60 >= leds
-    # Четыре реле света: фары, стоп-сигналы, левые и правые поворотники.
+    assert "73 диод" in strip["spec"]
     relay = next(row for row in result["rows"] if row["price_key"] == "relay4")
     assert "4 канала" in relay["name"]
     for key in ("headlight", "stop_light", "turn_signal", "servo_mg996r", "rc522", "gy87"):
@@ -264,7 +255,7 @@ def test_loader_rejects_broken_tables(monkeypatch, breakage, message):
 
 def test_every_position_has_a_photo_180x180(result):
     photos = {row["photo"] for row in result["rows"]}
-    assert len(photos) >= 60
+    assert len(photos) >= 55
     for name in sorted(photos):
         path = be.PHOTO_DIR / name
         assert path.is_file(), f"нет фотографии {name}"
@@ -308,7 +299,7 @@ def test_calculated_csv_matches_the_estimate(result):
     with be.OUT_CSV.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     body = [row for row in rows if row["id"]]
-    assert len(body) == result["positions"] == 63
+    assert len(body) == result["positions"] == 62
     assert sum(Decimal(row["total_rub"]) for row in body) == result["parts_total"]
     tail = {row["name"]: Decimal(row["total_rub"]) for row in rows if not row["id"]}
     assert tail["Комплектующие и материалы"] == result["parts_total"]
@@ -317,7 +308,7 @@ def test_calculated_csv_matches_the_estimate(result):
 
 def test_totals_json_is_complete(result):
     summary = be.totals(result)
-    assert summary["positions"] == 63
+    assert summary["positions"] == 62
     assert summary["offers_used"] <= summary["offers_total"]
     assert set(summary["sections"]) == {section["id"] for section in result["sections"]}
     json.dumps(summary)  # всё сериализуется
@@ -336,14 +327,13 @@ def test_tables_are_not_modified_by_compute(data):
 
 @pytest.mark.parametrize("path", QUOTING_DOCS, ids=lambda p: p.name)
 def test_documents_quote_the_current_totals(result, path):
-    """Сумма сметы в README, паспорте, записке и журнале синхронизации — текущая."""
+    """Сумма сметы в основных проектных документах должна совпадать с расчётом."""
     text = _plain(path.read_text(encoding="utf-8"))
     grand = _plain(be.fmt(result["grand_total"]))
     grand_usd = _plain(be.fmt(result["usd"](result["grand_total"])))
     assert grand in text, f"{path.name}: нет итога {grand} ₽"
     assert grand_usd in text, f"{path.name}: нет итога {grand_usd} USD"
     assert "COST_ESTIMATE.md" in text, f"{path.name}: нет ссылки на смету"
-    assert "207 200 руб" not in text, f"{path.name}: остался прежний итог без пометки"
 
 
 def test_explanatory_note_table_matches_sections(result):

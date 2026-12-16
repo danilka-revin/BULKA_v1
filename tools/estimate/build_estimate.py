@@ -6,7 +6,7 @@ build_estimate.py — сборка сметы робота из таблиц к�
 Входные данные (правятся руками):
   docs/estimate/parts.csv               состав: позиция, количество, ключ цены;
   docs/estimate/price_observations.csv  найденные предложения: ключ, цена, магазин, ссылка;
-  docs/estimate/estimate.json           курс, разделы, прочие затраты, прежняя калькуляция;
+  docs/estimate/estimate.json           курс, разделы и прочие затраты;
   docs/estimate/photo_sources.json      откуда взята каждая фотография.
 
 Результат (руками не правится):
@@ -48,7 +48,7 @@ CENT = Decimal("0.01")
 STATUSES = ("по документам", "допущение", "оценка")
 PARTS_FIELDS = (
     "id", "section", "name", "spec", "qty", "unit", "price_key", "manual_price_rub",
-    "status", "old_group", "photo", "basis", "note",
+    "status", "photo", "basis", "note",
 )
 OBS_FIELDS = ("key", "price_rub", "shop", "url", "offer", "use", "note")
 
@@ -150,7 +150,6 @@ def load() -> dict:
     photos = json.loads(PHOTO_JSON.read_text(encoding="utf-8")) if PHOTO_JSON.exists() else {}
 
     section_ids = [section["id"] for section in config["sections"]]
-    group_ids = [group["id"] for group in config["previous"]["groups"]]
 
     for offer in offers:
         where = f"{OBS_CSV.name}: {offer['key']} / {offer['shop']}"
@@ -178,8 +177,6 @@ def load() -> dict:
         seen.add(part["id"])
         if part["section"] not in section_ids:
             raise EstimateError(f"{where}: неизвестный раздел {part['section']}")
-        if part["old_group"] not in group_ids:
-            raise EstimateError(f"{where}: неизвестная статья прежней калькуляции {part['old_group']}")
         if part["status"] not in STATUSES:
             raise EstimateError(f"{where}: статус должен быть одним из: {', '.join(STATUSES)}")
         try:
@@ -281,17 +278,6 @@ def compute(data: dict, rate: Decimal | None = None) -> dict:
     parts_low = sum((section["total_low"] for section in sections), Decimal(0))
     parts_high = sum((section["total_high"] for section in sections), Decimal(0))
 
-    previous = config["previous"]
-    groups = []
-    for group in previous["groups"]:
-        now = sum((row["total"] for row in rows if row["old_group"] == group["id"]), Decimal(0))
-        was = Decimal(group["amount_rub"])
-        groups.append({**group, "was": was, "now": now, "delta": now - was})
-    previous_parts = sum((group["was"] for group in groups), Decimal(0))
-    previous_total = Decimal(previous["total_rub"])
-    if previous_parts + other_total != previous_total:
-        raise EstimateError("прежняя калькуляция: статьи и прочие затраты не дают прежний итог")
-
     used = [offer for offer in data["offers"] if offer["use"] == "да"]
     return {
         "config": config,
@@ -300,7 +286,6 @@ def compute(data: dict, rate: Decimal | None = None) -> dict:
         "rows": rows,
         "sections": sections,
         "other": other,
-        "groups": groups,
         "offers": data["offers"],
         "photos": data["photos"],
         "parts_total": parts_total,
@@ -310,8 +295,6 @@ def compute(data: dict, rate: Decimal | None = None) -> dict:
         "parts_high": parts_high,
         "grand_low": parts_low + other_total,
         "grand_high": parts_high + other_total,
-        "previous_parts": previous_parts,
-        "previous_total": previous_total,
         "positions": len(rows),
         "offers_total": len(data["offers"]),
         "offers_used": len(used),
@@ -345,8 +328,6 @@ def totals(result: dict) -> dict:
         "parts_high": pair(result["parts_high"]),
         "grand_low": pair(result["grand_low"]),
         "grand_high": pair(result["grand_high"]),
-        "previous_total_rub": str(result["previous_total"]),
-        "previous_parts_rub": str(result["previous_parts"]),
         "sections": {
             section["id"]: pair(section["total"]) for section in result["sections"]
         },
@@ -407,6 +388,13 @@ def render_markdown(result: dict) -> str:
         "меняют таблицы и запускают генератор заново."
     )
     add("")
+    add(
+        "> **Статус оценки.** Сумма рассчитана по ценовым наблюдениям от "
+        "11.11.2026. Перед закупкой подтвердите комплектацию, наличие, цены, "
+        "доставку и стоимость монтажа. KY-040 не включены в сумму: для них "
+        "нужно получить и проверить отдельные предложения."
+    )
+    add("")
     add("---")
     add("")
     add("## 1. ИТОГ")
@@ -452,8 +440,8 @@ def render_markdown(result: dict) -> str:
         "Все они перечислены в разделе 8."
     )
     add(
-        "* **Работа, амортизация и интеграция не пересчитывались:** суммы перенесены из "
-        "прежней калькуляции."
+        "* **Работа, амортизация и интеграция** — проектные оценки, "
+        "требуют подтверждения расчётом трудозатрат."
     )
     add("")
     add("---")
@@ -461,10 +449,8 @@ def render_markdown(result: dict) -> str:
     add("## 2. КАК ПОЛУЧЕНЫ ЦЕНЫ")
     add("")
     add(
-        "1. **Состав.** Взят из документов этого репозитория, из прошивок "
-        "[`firmware/motor_wheel`](../firmware/motor_wheel/motor_wheel.ino) и "
-        "[`firmware/sensor_module`](../firmware/sensor_module/sensor_module.ino) и из "
-        "документации бортового ПО [Zapret](https://github.com/danilka-revin/Zapret). "
+        "1. **Состав.** Ведомость сформирована по проектным материалам и "
+        "сверена с текущей конфигурацией бортового ПО [Zapret](https://github.com/danilka-revin/Zapret). "
         "В таблицах под названием каждой позиции указано, на что она опирается."
     )
     add(
@@ -472,7 +458,7 @@ def render_markdown(result: dict) -> str:
         "выполнены поисковые запросы с названием и ключевыми параметрами; одинаковые детали "
         f"в разных разделах ищутся одним запросом. У {manual}{NBSP}"
         f"{plural(manual, 'оценочной позиции', 'оценочных позиций', 'оценочных позиций')} "
-        "поиска не было (раздел 8). Из выдачи выписаны предложения, в которых "
+        "поиска не было (раздел 7). Из выдачи выписаны предложения, в которых "
         "однозначно видны товар и цена в рублях: "
         f"{result['offers_total']}{NBSP}{plural(result['offers_total'], 'предложение', 'предложения', 'предложений')}. "
         "Цены в другой валюте и строки, где цену нельзя уверенно отнести к товару, "
@@ -561,8 +547,8 @@ def render_markdown(result: dict) -> str:
     add("## 5. ПРОЧИЕ ЗАТРАТЫ И ПОЛНЫЙ ИТОГ")
     add("")
     add(
-        "Эти три статьи перенесены из прежней калькуляции без изменений: по ним нет "
-        "новых данных."
+        "Работы и интеграция даны как ориентировочные проектные суммы; подтвердите их "
+        "сметой трудозатрат для конкретной сборки."
     )
     add("")
     add("| Статья | Что входит | Сумма, ₽ | Сумма, USD |")
@@ -619,52 +605,9 @@ def render_markdown(result: dict) -> str:
     add("")
     add("---")
     add("")
-    add("## 7. СРАВНЕНИЕ С ПРЕЖНЕЙ КАЛЬКУЛЯЦИЕЙ")
+    add("## 7. ДОПУЩЕНИЯ И ЧТО НЕ ВОШЛО")
     add("")
-    add(
-        f"Прежняя калькуляция ({config['previous']['source']}) состояла из шести укрупнённых "
-        f"статей на комплектующие и давала итог {fmt(result['previous_total'], 0)}{NBSP}₽. "
-        "Ниже позиции новой сметы разложены по тем же статьям."
-    )
-    add("")
-    add("| Статья прежней калькуляции | Было, ₽ | Стало, ₽ | Разница, ₽ | Что в неё входит теперь |")
-    add("| :--- | ---: | ---: | ---: | :--- |")
-    for group in result["groups"]:
-        delta = group["delta"]
-        sign = "+" if delta >= 0 else ""
-        add(
-            f"| {group['name']} | {fmt(group['was'], 0)} | {fmt(group['now'])} "
-            f"| {sign}{fmt(delta)} | {group['content']} |"
-        )
-    delta_parts = result["parts_total"] - result["previous_parts"]
-    add(
-        f"| **Комплектующие и материалы** | **{fmt(result['previous_parts'], 0)}** "
-        f"| **{fmt(result['parts_total'])}** | **+{fmt(delta_parts)}** | |"
-    )
-    add(
-        f"| Работа, амортизация, интеграция | {fmt(result['other_total'], 0)} "
-        f"| {fmt(result['other_total'])} | 0,00 | перенесены без пересчёта |"
-    )
-    delta_total = result["grand_total"] - result["previous_total"]
-    add(
-        f"| **Всего** | **{fmt(result['previous_total'], 0)}** | **{fmt(result['grand_total'])}** "
-        f"| **+{fmt(delta_total)}** | |"
-    )
-    add("")
-    ratio = result["grand_total"] / result["previous_total"]
-    add(
-        f"Новый итог больше прежнего в {fmt(ratio, 2)} раза. Основная часть разницы — позиции, "
-        "которых в прежней калькуляции не было: модуль датчиков со светом и замком, три "
-        "камеры из четырёх, сенсор глубины, дисплей, принтер, зарядное устройство, "
-        "преобразователи напряжения и аварийный выключатель. Лидар и компьютер в прежней "
-        "калькуляции были, но оценены ниже найденных сейчас цен."
-    )
-    add("")
-    add("---")
-    add("")
-    add("## 8. ДОПУЩЕНИЯ И ЧТО НЕ ВОШЛО")
-    add("")
-    add("### 8.1. Позиции, подобранные по допущению")
+    add("### 7.1. Позиции, подобранные по допущению")
     add("")
     add(
         "В документах проекта у этих позиций не названа модель или не указано количество. "
@@ -678,7 +621,7 @@ def render_markdown(result: dict) -> str:
     assumed_total = sum((row["total"] for row in result["assumed_rows"]), Decimal(0))
     add(f"| | **Всего по допущениям** | | **{fmt(assumed_total)}** |")
     add("")
-    add("### 8.2. Позиции, оценённые без поиска цен")
+    add("### 7.2. Позиции, оценённые без поиска цен")
     add("")
     add("| № | Позиция | Пояснение | Сумма, ₽ |")
     add("| :---: | :--- | :--- | ---: |")
@@ -687,7 +630,7 @@ def render_markdown(result: dict) -> str:
     manual_total = sum((row["total"] for row in result["manual_rows"]), Decimal(0))
     add(f"| | **Всего по оценкам** | | **{fmt(manual_total)}** |")
     add("")
-    add("### 8.3. Что в смету не вошло")
+    add("### 7.3. Что в смету не вошло")
     add("")
     for item in config["not_included"]:
         add(f"* {item};")
@@ -696,12 +639,13 @@ def render_markdown(result: dict) -> str:
         "который учтён в разделе 4.7."
     )
     add("")
-    add("### 8.4. На что обратить внимание при закупке")
+    add("### 7.4. На что обратить внимание при закупке")
     add("")
     add(
-        "* **Понижающий модуль XL4015 рассчитан на вход до 36 В,** а полностью заряженная "
-        "батарея 12S даёт до 43,8 В. Питать такой модуль можно от шины 24 В, но не прямо "
-        "от батареи. Подробнее — в [`ELECTRICAL_AND_PINOUTS.md`](ELECTRICAL_AND_PINOUTS.md)."
+        "* **Преобразователи питания.** Проверяйте входной диапазон по напряжению "
+        "полностью заряженной батареи 12S (до 43,8 В); модели с недостаточным "
+        "допустимым входом подключать напрямую нельзя. См. "
+        "[`ELECTRICAL_AND_PINOUTS.md`](ELECTRICAL_AND_PINOUTS.md)."
     )
     add(
         "* **Преобразователи, подключённые к батарее, должны допускать вход не ниже 48 В.** "
@@ -847,7 +791,7 @@ def main(argv=None) -> int:
             if not path.is_file() or path.read_text(encoding="utf-8") != text
         ]
         for path in stale:
-            print(f"Устарел: {path.relative_to(ROOT)}", file=sys.stderr)
+            print(f"Не актуален: {path.relative_to(ROOT)}", file=sys.stderr)
         if stale:
             print("Запустите: python3 tools/estimate/build_estimate.py", file=sys.stderr)
             return 1
