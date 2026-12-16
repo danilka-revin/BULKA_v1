@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Карта коммуникаций BULKA_v1</title>
+<desc id="desc">Раздельные каналы управления колесными модулями, сенсорной платой, лидаром и BMS. BMS UART и оценка напряжения из моторной телеметрии показаны как разные источники.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#625f58"/></marker>
+ <style>
+  .bg{fill:#f6f5f2}.card{fill:#fff;stroke:#aaa69d;stroke-width:2}.soft{fill:#e9e7e1;stroke:#96928a;stroke-width:2}.note{fill:#dedbd3;stroke:#89857d;stroke-width:2}
+  .h{font-family:DocSvgSans,sans-serif;font-size:19px;font-weight:bold;fill:#171717}.t{font-family:DocSvgSans,sans-serif;font-size:14px;fill:#30302e}.s{font-family:DocSvgSans,sans-serif;font-size:12px;fill:#41403d}.tiny{font-family:DocSvgSans,sans-serif;font-size:11px;fill:#41403d}
+  .line{stroke:#625f58;stroke-width:2.4;fill:none;marker-end:url(#arrow)}.ret{stroke:#89857d;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect class="bg" width="1200" height="760" rx="24"/>
+<text x="42" y="48" class="h" font-size="26">BULKA_v1 · карта коммуникаций</text>
+<text x="42" y="76" class="s">Разные устройства — разные протоколы и владельцы портов. Стрелки показывают данные, не монтаж проводки.</text>
+
+<rect class="card" x="42" y="116" width="230" height="104" rx="16"/>
+<text x="64" y="153" class="h">Оператор</text><text x="64" y="181" class="t">Веб-пульт · :8080</text><text x="64" y="202" class="s">HTTP API · авторизация</text>
+<rect class="card" x="42" y="250" width="230" height="104" rx="16"/>
+<text x="64" y="287" class="h">Экран робота</text><text x="64" y="315" class="t">Киоск · :8090</text><text x="64" y="336" class="s">локальный интерфейс</text>
+
+<rect class="soft" x="358" y="170" width="280" height="188" rx="20"/>
+<text x="382" y="210" class="h">Бортовой ПО-контур</text><text x="382" y="242" class="t">API · проверки · агрегатор</text><text x="382" y="270" class="t">управление портами/службами</text><text x="382" y="300" class="s">снимок данных с возрастом источника</text><text x="382" y="330" class="s">:8090 владеет UART JBD BMS</text>
+<path class="line" d="M272 168H348"/><path class="line" d="M272 302H325V280H348"/><path class="ret" d="M358 330H318V215H272"/>
+
+<rect class="card" x="742" y="105" width="408" height="92" rx="15"/>
+<text x="766" y="139" class="h">Два моторных модуля · fw30</text><text x="766" y="167" class="t">USB · 115200 8N1 · ASCII / CRC16</text><text x="766" y="188" class="s">FRONT: FL+FR · REAR: RL+RR</text>
+<rect class="card" x="742" y="215" width="408" height="92" rx="15"/>
+<text x="766" y="249" class="h">Сенсорный модуль · протокол 5</text><text x="766" y="277" class="t">USB · 115200 8N1 · @S / @ACK / CRC16</text><text x="766" y="298" class="s">дверь · свет · RFID · IMU · замок</text>
+<path class="line" d="M638 225H710V151H732"/><path class="ret" d="M742 184H700V256H648"/>
+<path class="line" d="M638 280H710V261H732"/><path class="ret" d="M742 285H690V336H648"/>
+
+<rect class="soft" x="742" y="337" width="408" height="104" rx="16"/>
+<text x="766" y="371" class="h">Лидар · UART → драйвер → ROS 2</text><text x="766" y="399" class="t">модельный протокол кадра → LaserScan</text><text x="766" y="426" class="s">DDS topic /scan → карта / локализация</text>
+<path class="line" d="M638 312H710V388H732"/><path class="ret" d="M742 418H680V347H648"/>
+
+<rect class="card" x="742" y="471" width="408" height="118" rx="16"/>
+<text x="766" y="505" class="h">JBD BMS · отдельный UART</text><text x="766" y="533" class="t">USB-UART · 9600 8N1 · JBD read-only</text><text x="766" y="560" class="s">запросы 0x03/0x04 → проверенные снимки батареи</text><text x="766" y="580" class="tiny">BMS и моторная телеметрия — не один источник</text>
+<path class="line" d="M638 330H696V520H732"/><path class="ret" d="M742 565H672V348H648"/>
+
+<rect class="note" x="42" y="405" width="596" height="184" rx="18"/>
+<text x="68" y="444" class="h">Важное различие двух батарейных потоков</text>
+<text x="68" y="477" class="t">JBD BMS UART: банки, SOC и защиты из регистра BMS.</text>
+<text x="68" y="507" class="t">Локальный ROS-пакет проекта: /battery оценивается</text>
+<text x="68" y="532" class="t">по напряжению / току модулей колёс; это не JBD BMS.</text>
+<text x="68" y="565" class="s">Не подменять один поток другим и не считать телеметрию E-STOP.</text>
+
+<rect class="card" x="42" y="630" width="1108" height="80" rx="16"/>
+<text x="66" y="665" class="h">Физический E-STOP</text><text x="310" y="665" class="t">Отдельная силовая цепь отключения приводов, вне HTTP, UART и ROS 2.</text>
+<text x="66" y="691" class="s">Подключение, порты и роли проверять на конкретной сборке; схема не подтверждает монтаж.</text>
+</svg>
